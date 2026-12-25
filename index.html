@@ -1,346 +1,734 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NotebookLM Infographics, Slides & Reports — Roadmap</title>
-<meta name="description" content="Roadmap to every file in btaira/notebookLM_Infographics-Slides-Reports: infographics, slide decks, reports, video and process notes.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLM Library — Infographics, Slides &amp; Reports</title>
+<meta name="description" content="Browse illustrated guides, slide decks, papers and videos on AI, optical networks, hardware safety and the NotebookLM workflow.">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem('nb-theme') || 'light' } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=DM+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}:root{--bg:#FFFDF7;--ink:#101B45;--muted:#33406E;--link:#14508C;--sky:#BFE9FD;--mint:#C9F0CB;--gold:#FFE3A0;--coral:#F9BFC0;--lavender:#E1D6FA;--card:#fff}
-:root[data-theme="dark"]{--bg:#0E1738;--ink:#FFFDF7;--muted:#C9D2F2;--link:#FFE34D;--card:#16204D}
-:root[data-theme="dark"] .card{color:#101B45} :root[data-theme="dark"] .card a{color:#14508C}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1738;--ink:#FFFDF7;--muted:#C9D2F2;--link:#FFE34D;--card:#16204D} :root:not([data-theme="light"]) .card{color:#101B45} :root:not([data-theme="light"]) .card a{color:#14508C}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5}
-main{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
-h1,h2{font-family:Caveat,cursive;line-height:1.05} h1{font-size:clamp(2.4rem,6vw,4rem);margin:.1em 0}
-h2{font-size:2.2rem;margin:1.4em 0 .2em} .hl{background:linear-gradient(transparent 55%,#FFE34D 55%,#FFE34D 92%,transparent 92%);padding:0 .15em;color:#101B45}
-.hl{color:#101B45}
-:root[data-theme="dark"] .hl{background:#FFE34D;border-radius:6px}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl{background:#FFE34D;border-radius:6px}}
-.road a,.numbers a{color:#14508C}
-a{color:var(--link);font-weight:600} .tag{font-size:1.1rem;color:var(--muted);max-width:70ch}
-.numbers{display:flex;flex-wrap:wrap;gap:14px;background:var(--mint);color:#101B45;border:2px solid #101B45;border-radius:18px;padding:16px 20px;box-shadow:4px 4px 0 rgba(16,27,69,.18);margin:22px 0}
-.numbers div{min-width:110px} .numbers b{display:block;font-size:2rem;font-family:Caveat,cursive}
-.road{background:var(--sky);color:#101B45;border:2px solid #101B45;border-radius:18px;padding:16px 22px;box-shadow:4px 4px 0 rgba(16,27,69,.18)}
-.road li{margin:.35em 0} .check{color:#0E6B33;font-weight:700}
-.controls{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 6px;align-items:center}
-input[type=search]{flex:1;min-width:220px;padding:12px 14px;border:2px solid #101B45;border-radius:12px;font:inherit;background:#fff;color:#101B45}
-button,.chip{border:2px solid #101B45;border-radius:999px;padding:8px 14px;background:#fff;color:#101B45;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
-button[aria-pressed=true]{background:#FFE34D} nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.card{position:relative;border:2px solid #101B45;border-radius:18px;overflow:visible;box-shadow:4px 4px 0 rgba(16,27,69,.16);display:flex;flex-direction:column}
-.card:hover,.card:focus-within{z-index:50}
-.card.sky{background:var(--sky)}.card.mint{background:var(--mint)}.card.gold{background:var(--gold)}.card.coral{background:var(--coral)}.card.lavender{background:var(--lavender)}
-.shot{display:block;height:190px;overflow:hidden;background:#fff;border-radius:16px 16px 0 0;position:relative;z-index:1;transition:transform .25s ease;transform-origin:center}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-a.shot:not(.doc):hover,a.shot:not(.doc):focus-visible,a.shot:not(.doc).pop{transform:scale(var(--pop,3));z-index:60;overflow:hidden;border:2px solid #101B45;border-radius:14px;box-shadow:8px 10px 0 rgba(16,27,69,.25);background:#FFFDF7}
-a.shot:not(.doc):hover img,a.shot:not(.doc):focus-visible img,a.shot:not(.doc).pop img{object-fit:contain;background:#FFFDF7}
-@media(max-width:1023px){a.shot:not(.doc){--pop:2}}
-@media(max-width:639px){a.shot:not(.doc){--pop:1.4}}
-.shot.doc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#101B45;text-decoration:none}
-.ext{font-family:Caveat,cursive;font-size:3rem;background:#FFE34D;padding:0 18px;border-radius:12px;border:2px solid #101B45}
-video.shot{width:100%;background:#101B45}
-.body{padding:14px 16px 16px;color:#101B45} .body h3{margin:.1em 0 .3em;font-size:1.05rem}
-.meta{margin:.2em 0;color:#33406E} .badge{background:#fff;border:1.5px solid #101B45;border-radius:999px;padding:1px 9px;font-size:.8rem;font-weight:700}
-.path{font-family:"IBM Plex Mono",monospace;font-size:.75rem;word-break:break-all;color:#33406E}
-.links a{margin-right:12px} .desc{color:var(--muted);max-width:75ch}
-footer{text-align:center;margin-top:56px} footer p{font-family:Caveat,cursive;font-size:1.9rem}
-.hidden{display:none} @media(prefers-reduced-motion:reduce){*{transition:none!important} a.shot:not(.doc):hover,a.shot:not(.doc):focus-visible,a.shot:not(.doc).pop{transform:none}}
-:focus-visible{outline:3px solid #287FD0;outline-offset:2px}
-</style><script>try{const t=localStorage.getItem('nb-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body><main>
-<p><a href="https://btaira.github.io/ai-github-pages/">← GitHub Pages Links</a> · <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports">Repo on GitHub</a> · <button id="themeBtn" type="button" aria-label="Color theme">Theme: Auto</button></p>
-<h1>NotebookLM <span class="hl">Infographics, Slides &amp; Reports</span></h1>
-<p class="tag">A roadmap to every file in the repo — AI-generated infographics, slide decks and reports made with Google NotebookLM, grouped by topic. Hover a poster and it pops out ~3× whole; click to open full size.</p>
-<div class="numbers" aria-label="By the numbers">
-<div><b>57</b>files mapped</div><div><b>27</b>infographics</div><div><b>11</b>PDF decks &amp; papers</div>
-<div><b>5</b>video / audio / slides</div><div><b>9</b>topic folders</div><div><b>294 MB</b>in the repo</div></div>
-<div class="road"><h2 style="margin-top:.2em"><span class="hl">Start here — the roadmap</span></h2><ol>
-<li><span class="check">✓</span> <b>See the craft:</b> <a href="#infographics">Infographics Gallery</a> — 18 standalone posters.</li>
-<li><span class="check">✓</span> <b>Go deep on hardware:</b> <a href="#opticalcircuitswitching">Optical Switching &amp; Ironwood</a>, <a href="#cpo-and-fibershuffle">CPO &amp; Fiber Shuffle</a>, <a href="#data-center-in-space">Data Center in Space</a>.</li>
-<li><span class="check">✓</span> <b>Safety &amp; compliance:</b> <a href="#touch-current">Touch Current</a>, <a href="#overcurrent-protection">Overcurrent Protection</a>, <a href="#corrosion">Corrosion</a>.</li>
-<li><span class="check">✓</span> <b>Learn the method:</b> <a href="#notebooklm-process">NotebookLM Process</a> + <a href="#notebooklm-prompt">Prompts</a> — how sources become posters, decks and video.</li></ol></div>
-<div class="controls"><input type="search" id="q" placeholder="Search files… (e.g. Ironwood, corrosion, Sony)" aria-label="Search files">
-<button data-f="all" aria-pressed="true">All</button><button data-f="image" aria-pressed="false">Infographics</button>
-<button data-f="pdf" aria-pressed="false">PDFs</button><button data-f="media" aria-pressed="false">Video/Audio</button>
-<button data-f="notes" aria-pressed="false">Notes</button></div>
-<nav aria-label="Topics"><a class="chip" href="#infographics">Infographics Gallery · 18</a><a class="chip" href="#opticalcircuitswitching">Optical Circuit Switching &amp; Ironwood · 10</a><a class="chip" href="#cpo-and-fibershuffle">CPO &amp; Fiber Shuffle · 4</a><a class="chip" href="#data-center-in-space">Data Center in Space · 3</a><a class="chip" href="#touch-current">Touch Current &amp; Electrical Shock Safety · 4</a><a class="chip" href="#overcurrent-protection">Overcurrent Protection on PCBs · 3</a><a class="chip" href="#corrosion">Corrosion &amp; Mixed Flowing Gas Testing · 4</a><a class="chip" href="#notebooklm-process">NotebookLM Process — How These Were Made · 7</a><a class="chip" href="#notebooklm-prompt">NotebookLM Prompts · 1</a><a class="chip" href="#root">Repo Root · 3</a></nav>
-<section id="infographics"><h2><span class="hl">Infographics Gallery</span></h2>
-<p class="desc">Standalone one-page posters — AI, work, life framework, photography. Start here for the visual greatest hits. <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/Infographics" target="_blank" rel="noopener">Open folder on GitHub →</a></p>
-<div class="grid"><article class="card sky" data-cat="image" data-search="abliteration guide abliteration guide.png infographics gallery">
-<a class="shot" href="Infographics/Abliteration%20Guide.PNG" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Abliteration%20Guide.PNG" alt="Abliteration Guide"></a><div class="body"><h3>Abliteration Guide</h3>
-<p class="meta"><span class="badge">Infographic image</span> 2.0 MB</p>
-<p class="path">Infographics/Abliteration Guide.PNG</p>
-<p class="links"><a href="Infographics/Abliteration%20Guide.PNG" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Abliteration%20Guide.PNG" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Abliteration%20Guide.PNG" download>Download</a></p></div></article><article class="card mint" data-cat="image" data-search="ai model evidence guide infographic ai model evidence guide infographic.jpg infographics gallery">
-<a class="shot" href="Infographics/AI%20Model%20Evidence%20Guide%20infographic.jpg" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/AI%20Model%20Evidence%20Guide%20infographic.jpg" alt="AI Model Evidence Guide infographic"></a><div class="body"><h3>AI Model Evidence Guide infographic</h3>
-<p class="meta"><span class="badge">Infographic image</span> 789.7 KB</p>
-<p class="path">Infographics/AI Model Evidence Guide infographic.jpg</p>
-<p class="links"><a href="Infographics/AI%20Model%20Evidence%20Guide%20infographic.jpg" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/AI%20Model%20Evidence%20Guide%20infographic.jpg" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/AI%20Model%20Evidence%20Guide%20infographic.jpg" download>Download</a></p></div></article><article class="card gold" data-cat="image" data-search="ai workspace, rag and agents dec26 ai workspace, rag and agents dec26.png infographics gallery">
-<a class="shot" href="Infographics/AI%20Workspace%2C%20RAG%20and%20Agents%20Dec26.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/AI%20Workspace%2C%20RAG%20and%20Agents%20Dec26.png" alt="AI Workspace, RAG and Agents Dec26"></a><div class="body"><h3>AI Workspace, RAG and Agents Dec26</h3>
-<p class="meta"><span class="badge">Infographic image</span> 1.9 MB · Dec 2026</p>
-<p class="path">Infographics/AI Workspace, RAG and Agents Dec26.png</p>
-<p class="links"><a href="Infographics/AI%20Workspace%2C%20RAG%20and%20Agents%20Dec26.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/AI%20Workspace%2C%20RAG%20and%20Agents%20Dec26.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/AI%20Workspace%2C%20RAG%20and%20Agents%20Dec26.png" download>Download</a></p></div></article><article class="card coral" data-cat="image" data-search="bt life framework 2.0 dec26 bt life framework 2.0 dec26.png infographics gallery">
-<a class="shot" href="Infographics/BT%20Life%20Framework%202.0%20Dec26.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/BT%20Life%20Framework%202.0%20Dec26.png" alt="BT Life Framework 2.0 Dec26"></a><div class="body"><h3>BT Life Framework 2.0 Dec26</h3>
-<p class="meta"><span class="badge">Infographic image</span> 2.6 MB · Dec 2026</p>
-<p class="path">Infographics/BT Life Framework 2.0 Dec26.png</p>
-<p class="links"><a href="Infographics/BT%20Life%20Framework%202.0%20Dec26.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/BT%20Life%20Framework%202.0%20Dec26.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/BT%20Life%20Framework%202.0%20Dec26.png" download>Download</a></p></div></article><article class="card lavender" data-cat="image" data-search="bt multi year ai journey dec26 bt multi-year ai journey dec26.png infographics gallery">
-<a class="shot" href="Infographics/BT%20Multi-Year%20AI%20Journey%20Dec26.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/BT%20Multi-Year%20AI%20Journey%20Dec26.png" alt="BT Multi Year AI Journey Dec26"></a><div class="body"><h3>BT Multi Year AI Journey Dec26</h3>
-<p class="meta"><span class="badge">Infographic image</span> 2.4 MB · Dec 2026</p>
-<p class="path">Infographics/BT Multi-Year AI Journey Dec26.png</p>
-<p class="links"><a href="Infographics/BT%20Multi-Year%20AI%20Journey%20Dec26.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/BT%20Multi-Year%20AI%20Journey%20Dec26.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/BT%20Multi-Year%20AI%20Journey%20Dec26.png" download>Download</a></p></div></article><article class="card sky" data-cat="image" data-search="cisco pqc dec26 cisco pqc dec26.png infographics gallery">
-<a class="shot" href="Infographics/Cisco%20PQC%20Dec26.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Cisco%20PQC%20Dec26.png" alt="Cisco PQC Dec26"></a><div class="body"><h3>Cisco PQC Dec26</h3>
-<p class="meta"><span class="badge">Infographic image</span> 2.9 MB · Dec 2026</p>
-<p class="path">Infographics/Cisco PQC Dec26.png</p>
-<p class="links"><a href="Infographics/Cisco%20PQC%20Dec26.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Cisco%20PQC%20Dec26.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Cisco%20PQC%20Dec26.png" download>Download</a></p></div></article><article class="card mint" data-cat="image" data-search="domino effect dec26 domino effect dec26.png infographics gallery">
-<a class="shot" href="Infographics/Domino%20Effect%20Dec26.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Domino%20Effect%20Dec26.png" alt="Domino Effect Dec26"></a><div class="body"><h3>Domino Effect Dec26</h3>
-<p class="meta"><span class="badge">Infographic image</span> 2.4 MB · Dec 2026</p>
-<p class="path">Infographics/Domino Effect Dec26.png</p>
-<p class="links"><a href="Infographics/Domino%20Effect%20Dec26.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Domino%20Effect%20Dec26.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Domino%20Effect%20Dec26.png" download>Download</a></p></div></article><article class="card gold" data-cat="image" data-search="harness engineering dec26 harness engineering dec26.png infographics gallery">
-<a class="shot" href="Infographics/Harness%20Engineering%20Dec26.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Harness%20Engineering%20Dec26.png" alt="Harness Engineering Dec26"></a><div class="body"><h3>Harness Engineering Dec26</h3>
-<p class="meta"><span class="badge">Infographic image</span> 3.1 MB · Dec 2026</p>
-<p class="path">Infographics/Harness Engineering Dec26.png</p>
-<p class="links"><a href="Infographics/Harness%20Engineering%20Dec26.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Harness%20Engineering%20Dec26.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Harness%20Engineering%20Dec26.png" download>Download</a></p></div></article><article class="card coral" data-cat="image" data-search="hidden leverage dec26 hidden leverage dec26.png infographics gallery">
-<a class="shot" href="Infographics/Hidden%20Leverage%20Dec26.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Hidden%20Leverage%20Dec26.png" alt="Hidden Leverage Dec26"></a><div class="body"><h3>Hidden Leverage Dec26</h3>
-<p class="meta"><span class="badge">Infographic image</span> 2.5 MB · Dec 2026</p>
-<p class="path">Infographics/Hidden Leverage Dec26.png</p>
-<p class="links"><a href="Infographics/Hidden%20Leverage%20Dec26.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Hidden%20Leverage%20Dec26.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Hidden%20Leverage%20Dec26.png" download>Download</a></p></div></article><article class="card lavender" data-cat="image" data-search="local ai model formats local ai model formats.png infographics gallery">
-<a class="shot" href="Infographics/Local%20AI%20Model%20Formats.PNG" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Local%20AI%20Model%20Formats.PNG" alt="Local AI Model Formats"></a><div class="body"><h3>Local AI Model Formats</h3>
-<p class="meta"><span class="badge">Infographic image</span> 2.2 MB</p>
-<p class="path">Infographics/Local AI Model Formats.PNG</p>
-<p class="links"><a href="Infographics/Local%20AI%20Model%20Formats.PNG" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Local%20AI%20Model%20Formats.PNG" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Local%20AI%20Model%20Formats.PNG" download>Download</a></p></div></article><article class="card sky" data-cat="image" data-search="local ai formats local-ai-formats.png infographics gallery">
-<a class="shot" href="Infographics/Local-ai-formats.PNG" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Local-ai-formats.PNG" alt="Local ai formats"></a><div class="body"><h3>Local ai formats</h3>
-<p class="meta"><span class="badge">Infographic image</span> 2.3 MB</p>
-<p class="path">Infographics/Local-ai-formats.PNG</p>
-<p class="links"><a href="Infographics/Local-ai-formats.PNG" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Local-ai-formats.PNG" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Local-ai-formats.PNG" download>Download</a></p></div></article><article class="card mint" data-cat="image" data-search="mastery  the path to creative excellence mastery_ the path to creative excellence.png infographics gallery">
-<a class="shot" href="Infographics/Mastery_%20The%20Path%20to%20Creative%20Excellence.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Mastery_%20The%20Path%20to%20Creative%20Excellence.png" alt="Mastery  The Path to Creative Excellence"></a><div class="body"><h3>Mastery  The Path to Creative Excellence</h3>
-<p class="meta"><span class="badge">Infographic image</span> 3.0 MB</p>
-<p class="path">Infographics/Mastery_ The Path to Creative Excellence.png</p>
-<p class="links"><a href="Infographics/Mastery_%20The%20Path%20to%20Creative%20Excellence.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Mastery_%20The%20Path%20to%20Creative%20Excellence.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Mastery_%20The%20Path%20to%20Creative%20Excellence.png" download>Download</a></p></div></article><article class="card gold" data-cat="image" data-search="medicare 2026 medicare 2026.png infographics gallery">
-<a class="shot" href="Infographics/Medicare%202026.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Medicare%202026.png" alt="Medicare 2026"></a><div class="body"><h3>Medicare 2026</h3>
-<p class="meta"><span class="badge">Infographic image</span> 2.1 MB · 2026</p>
-<p class="path">Infographics/Medicare 2026.png</p>
-<p class="links"><a href="Infographics/Medicare%202026.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Medicare%202026.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Medicare%202026.png" download>Download</a></p></div></article><article class="card coral" data-cat="image" data-search="researched ai tools dec26 researched ai tools dec26.png infographics gallery">
-<a class="shot" href="Infographics/Researched%20AI%20Tools%20Dec26.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Researched%20AI%20Tools%20Dec26.png" alt="Researched AI Tools Dec26"></a><div class="body"><h3>Researched AI Tools Dec26</h3>
-<p class="meta"><span class="badge">Infographic image</span> 2.7 MB · Dec 2026</p>
-<p class="path">Infographics/Researched AI Tools Dec26.png</p>
-<p class="links"><a href="Infographics/Researched%20AI%20Tools%20Dec26.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Researched%20AI%20Tools%20Dec26.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Researched%20AI%20Tools%20Dec26.png" download>Download</a></p></div></article><article class="card lavender" data-cat="image" data-search="sony a6700 sony a6700.png infographics gallery">
-<a class="shot" href="Infographics/Sony%20a6700.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Sony%20a6700.png" alt="Sony a6700"></a><div class="body"><h3>Sony a6700</h3>
-<p class="meta"><span class="badge">Infographic image</span> 2.6 MB</p>
-<p class="path">Infographics/Sony a6700.png</p>
-<p class="links"><a href="Infographics/Sony%20a6700.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Sony%20a6700.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Sony%20a6700.png" download>Download</a></p></div></article><article class="card sky" data-cat="image" data-search="text based ai text based ai.png infographics gallery">
-<a class="shot" href="Infographics/Text%20Based%20AI.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Text%20Based%20AI.png" alt="Text Based AI"></a><div class="body"><h3>Text Based AI</h3>
-<p class="meta"><span class="badge">Infographic image</span> 2.9 MB</p>
-<p class="path">Infographics/Text Based AI.png</p>
-<p class="links"><a href="Infographics/Text%20Based%20AI.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Text%20Based%20AI.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Text%20Based%20AI.png" download>Download</a></p></div></article><article class="card mint" data-cat="image" data-search="text based ai assistants infographic long text_based_ai_assistants_infographic_long.png infographics gallery">
-<a class="shot" href="Infographics/Text_Based_AI_Assistants_Infographic_Long.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Text_Based_AI_Assistants_Infographic_Long.png" alt="Text Based AI Assistants Infographic Long"></a><div class="body"><h3>Text Based AI Assistants Infographic Long</h3>
-<p class="meta"><span class="badge">Infographic image</span> 9.4 MB</p>
-<p class="path">Infographics/Text_Based_AI_Assistants_Infographic_Long.png</p>
-<p class="links"><a href="Infographics/Text_Based_AI_Assistants_Infographic_Long.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Text_Based_AI_Assistants_Infographic_Long.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Text_Based_AI_Assistants_Infographic_Long.png" download>Download</a></p></div></article><article class="card gold" data-cat="image" data-search="three trillion hidden debt dec26 three trillion hidden debt dec26.png infographics gallery">
-<a class="shot" href="Infographics/Three%20Trillion%20Hidden%20Debt%20Dec26.png" target="_blank" rel="noopener"><img loading="lazy" src="Infographics/Three%20Trillion%20Hidden%20Debt%20Dec26.png" alt="Three Trillion Hidden Debt Dec26"></a><div class="body"><h3>Three Trillion Hidden Debt Dec26</h3>
-<p class="meta"><span class="badge">Infographic image</span> 2.4 MB · Dec 2026</p>
-<p class="path">Infographics/Three Trillion Hidden Debt Dec26.png</p>
-<p class="links"><a href="Infographics/Three%20Trillion%20Hidden%20Debt%20Dec26.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Three%20Trillion%20Hidden%20Debt%20Dec26.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Infographics/Three%20Trillion%20Hidden%20Debt%20Dec26.png" download>Download</a></p></div></article></div></section><section id="opticalcircuitswitching"><h2><span class="hl">Optical Circuit Switching &amp; Ironwood</span></h2>
-<p class="desc">Apollo optical fabric decks, Ironwood TPU v7 video/audio/PDF — how photons move AI data inside the data center. <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/OpticalCircuitSwitching" target="_blank" rel="noopener">Open folder on GitHub →</a></p>
-<div class="grid"><article class="card mint" data-cat="image" data-search="apollo lightwave fabric 011226-apollo-lightwave-fabric.png optical circuit switching &amp; ironwood">
-<a class="shot" href="OpticalCircuitSwitching/011226-Apollo-Lightwave-Fabric.png" target="_blank" rel="noopener"><img loading="lazy" src="OpticalCircuitSwitching/011226-Apollo-Lightwave-Fabric.png" alt="Apollo Lightwave Fabric"></a><div class="body"><h3>Apollo Lightwave Fabric</h3>
-<p class="meta"><span class="badge">Infographic image</span> 6.2 MB · Jan 12, 2026</p>
-<p class="path">OpticalCircuitSwitching/011226-Apollo-Lightwave-Fabric.png</p>
-<p class="links"><a href="OpticalCircuitSwitching/011226-Apollo-Lightwave-Fabric.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/011226-Apollo-Lightwave-Fabric.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/OpticalCircuitSwitching/011226-Apollo-Lightwave-Fabric.png" download>Download</a></p></div></article><article class="card gold" data-cat="pdf" data-search="apollo optical backbone 012226 apollo_optical_backbone.pdf optical circuit switching &amp; ironwood">
-<a class="shot doc" href="OpticalCircuitSwitching/012226%20Apollo_Optical_Backbone.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span>Slide deck / report (PDF)</span></a><div class="body"><h3>Apollo Optical Backbone</h3>
-<p class="meta"><span class="badge">Slide deck / report (PDF)</span> 14.8 MB · Jan 22, 2026</p>
-<p class="path">OpticalCircuitSwitching/012226 Apollo_Optical_Backbone.pdf</p>
-<p class="links"><a href="OpticalCircuitSwitching/012226%20Apollo_Optical_Backbone.pdf" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/012226%20Apollo_Optical_Backbone.pdf" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/OpticalCircuitSwitching/012226%20Apollo_Optical_Backbone.pdf" download>Download</a></p></div></article><article class="card coral" data-cat="pdf" data-search="apollo photons at scale 012226 apollo_photons_at_scale.pdf optical circuit switching &amp; ironwood">
-<a class="shot doc" href="OpticalCircuitSwitching/012226%20Apollo_Photons_at_Scale.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span>Slide deck / report (PDF)</span></a><div class="body"><h3>Apollo Photons at Scale</h3>
-<p class="meta"><span class="badge">Slide deck / report (PDF)</span> 12.8 MB · Jan 22, 2026</p>
-<p class="path">OpticalCircuitSwitching/012226 Apollo_Photons_at_Scale.pdf</p>
-<p class="links"><a href="OpticalCircuitSwitching/012226%20Apollo_Photons_at_Scale.pdf" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/012226%20Apollo_Photons_at_Scale.pdf" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/OpticalCircuitSwitching/012226%20Apollo_Photons_at_Scale.pdf" download>Download</a></p></div></article><article class="card lavender" data-cat="pdf" data-search="apolloocs 012226 apolloocs.pdf optical circuit switching &amp; ironwood">
-<a class="shot doc" href="OpticalCircuitSwitching/012226%20ApolloOCS.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span>Slide deck / report (PDF)</span></a><div class="body"><h3>ApolloOCS</h3>
-<p class="meta"><span class="badge">Slide deck / report (PDF)</span> 1.9 MB · Jan 22, 2026</p>
-<p class="path">OpticalCircuitSwitching/012226 ApolloOCS.pdf</p>
-<p class="links"><a href="OpticalCircuitSwitching/012226%20ApolloOCS.pdf" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/012226%20ApolloOCS.pdf" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/OpticalCircuitSwitching/012226%20ApolloOCS.pdf" download>Download</a></p></div></article><article class="card sky" data-cat="image" data-search="opticalswitchingrevolution 012226 opticalswitchingrevolution.png optical circuit switching &amp; ironwood">
-<a class="shot" href="OpticalCircuitSwitching/012226%20OpticalSwitchingRevolution.png" target="_blank" rel="noopener"><img loading="lazy" src="OpticalCircuitSwitching/012226%20OpticalSwitchingRevolution.png" alt="OpticalSwitchingRevolution"></a><div class="body"><h3>OpticalSwitchingRevolution</h3>
-<p class="meta"><span class="badge">Infographic image</span> 6.3 MB · Jan 22, 2026</p>
-<p class="path">OpticalCircuitSwitching/012226 OpticalSwitchingRevolution.png</p>
-<p class="links"><a href="OpticalCircuitSwitching/012226%20OpticalSwitchingRevolution.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/012226%20OpticalSwitchingRevolution.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/OpticalCircuitSwitching/012226%20OpticalSwitchingRevolution.png" download>Download</a></p></div></article><article class="card mint" data-cat="media" data-search="google ironwood 020926 google_ironwood.mp4 optical circuit switching &amp; ironwood">
-<video class="shot vid" controls preload="metadata" src="OpticalCircuitSwitching/020926%20Google_Ironwood.mp4"></video><div class="body"><h3>Google Ironwood</h3>
-<p class="meta"><span class="badge">Video</span> 35.4 MB · Feb 9, 2026</p>
-<p class="path">OpticalCircuitSwitching/020926 Google_Ironwood.mp4</p>
-<p class="links"><a href="OpticalCircuitSwitching/020926%20Google_Ironwood.mp4" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/020926%20Google_Ironwood.mp4" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/OpticalCircuitSwitching/020926%20Google_Ironwood.mp4" download>Download</a></p></div></article><article class="card gold" data-cat="media" data-search="google ironwood connects chips using mirrors 020926 google_ironwood_connects_chips_using_mirrors.m4a optical circuit switching &amp; ironwood">
-<a class="shot doc" href="OpticalCircuitSwitching/020926%20Google_Ironwood_Connects_Chips_Using_Mirrors.m4a" target="_blank" rel="noopener"><span class="ext">M4A</span><span>Audio</span></a><div class="body"><h3>Google Ironwood Connects Chips Using Mirrors</h3>
-<p class="meta"><span class="badge">Audio</span> 32.0 MB · Feb 9, 2026</p>
-<p class="path">OpticalCircuitSwitching/020926 Google_Ironwood_Connects_Chips_Using_Mirrors.m4a</p>
-<p class="links"><a href="OpticalCircuitSwitching/020926%20Google_Ironwood_Connects_Chips_Using_Mirrors.m4a" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/020926%20Google_Ironwood_Connects_Chips_Using_Mirrors.m4a" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/OpticalCircuitSwitching/020926%20Google_Ironwood_Connects_Chips_Using_Mirrors.m4a" download>Download</a></p></div></article><article class="card coral" data-cat="image" data-search="ironwood tpu v7 020926 ironwood-tpu-v7.png optical circuit switching &amp; ironwood">
-<a class="shot" href="OpticalCircuitSwitching/020926%20Ironwood-TPU-v7.png" target="_blank" rel="noopener"><img loading="lazy" src="OpticalCircuitSwitching/020926%20Ironwood-TPU-v7.png" alt="Ironwood TPU v7"></a><div class="body"><h3>Ironwood TPU v7</h3>
-<p class="meta"><span class="badge">Infographic image</span> 6.3 MB · Feb 9, 2026</p>
-<p class="path">OpticalCircuitSwitching/020926 Ironwood-TPU-v7.png</p>
-<p class="links"><a href="OpticalCircuitSwitching/020926%20Ironwood-TPU-v7.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/020926%20Ironwood-TPU-v7.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/OpticalCircuitSwitching/020926%20Ironwood-TPU-v7.png" download>Download</a></p></div></article><article class="card lavender" data-cat="pdf" data-search="ironwood engineering the age of inference 020926 ironwood_engineering_the_age_of_inference.pdf optical circuit switching &amp; ironwood">
-<a class="shot doc" href="OpticalCircuitSwitching/020926%20Ironwood_Engineering_the_Age_of_Inference.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span>Slide deck / report (PDF)</span></a><div class="body"><h3>Ironwood Engineering the Age of Inference</h3>
-<p class="meta"><span class="badge">Slide deck / report (PDF)</span> 13.5 MB · Feb 9, 2026</p>
-<p class="path">OpticalCircuitSwitching/020926 Ironwood_Engineering_the_Age_of_Inference.pdf</p>
-<p class="links"><a href="OpticalCircuitSwitching/020926%20Ironwood_Engineering_the_Age_of_Inference.pdf" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/020926%20Ironwood_Engineering_the_Age_of_Inference.pdf" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/OpticalCircuitSwitching/020926%20Ironwood_Engineering_the_Age_of_Inference.pdf" download>Download</a></p></div></article><article class="card sky" data-cat="notes" data-search="readme readme.md optical circuit switching &amp; ironwood">
-<a class="shot doc" href="OpticalCircuitSwitching/README.md" target="_blank" rel="noopener"><span class="ext">MD</span><span>Markdown notes</span></a><div class="body"><h3>README</h3>
-<p class="meta"><span class="badge">Markdown notes</span> 1 B</p>
-<p class="path">OpticalCircuitSwitching/README.md</p>
-<p class="links"><a href="OpticalCircuitSwitching/README.md" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/README.md" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/OpticalCircuitSwitching/README.md" download>Download</a></p></div></article></div></section><section id="cpo-and-fibershuffle"><h2><span class="hl">CPO &amp; Fiber Shuffle</span></h2>
-<p class="desc">Co-packaged optics and fiber routing at AI scale: two posters plus the Precision Routing deck. <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/CPO-and-FiberShuffle" target="_blank" rel="noopener">Open folder on GitHub →</a></p>
-<div class="grid"><article class="card gold" data-cat="image" data-search="cpo and fibershuffle 012226 cpo and fibershuffle.png cpo &amp; fiber shuffle">
-<a class="shot" href="CPO-and-FiberShuffle/012226%20CPO%20and%20FiberShuffle.png" target="_blank" rel="noopener"><img loading="lazy" src="CPO-and-FiberShuffle/012226%20CPO%20and%20FiberShuffle.png" alt="CPO and FiberShuffle"></a><div class="body"><h3>CPO and FiberShuffle</h3>
-<p class="meta"><span class="badge">Infographic image</span> 6.5 MB · Jan 22, 2026</p>
-<p class="path">CPO-and-FiberShuffle/012226 CPO and FiberShuffle.png</p>
-<p class="links"><a href="CPO-and-FiberShuffle/012226%20CPO%20and%20FiberShuffle.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/CPO-and-FiberShuffle/012226%20CPO%20and%20FiberShuffle.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/CPO-and-FiberShuffle/012226%20CPO%20and%20FiberShuffle.png" download>Download</a></p></div></article><article class="card coral" data-cat="image" data-search="fibershuffle 012226 fibershuffle.png cpo &amp; fiber shuffle">
-<a class="shot" href="CPO-and-FiberShuffle/012226%20FiberShuffle.png" target="_blank" rel="noopener"><img loading="lazy" src="CPO-and-FiberShuffle/012226%20FiberShuffle.png" alt="FiberShuffle"></a><div class="body"><h3>FiberShuffle</h3>
-<p class="meta"><span class="badge">Infographic image</span> 6.6 MB · Jan 22, 2026</p>
-<p class="path">CPO-and-FiberShuffle/012226 FiberShuffle.png</p>
-<p class="links"><a href="CPO-and-FiberShuffle/012226%20FiberShuffle.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/CPO-and-FiberShuffle/012226%20FiberShuffle.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/CPO-and-FiberShuffle/012226%20FiberShuffle.png" download>Download</a></p></div></article><article class="card lavender" data-cat="pdf" data-search="precision routing ai scale 012226 precision_routing_ai_scale.pdf cpo &amp; fiber shuffle">
-<a class="shot doc" href="CPO-and-FiberShuffle/012226%20Precision_Routing_AI_Scale.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span>Slide deck / report (PDF)</span></a><div class="body"><h3>Precision Routing AI Scale</h3>
-<p class="meta"><span class="badge">Slide deck / report (PDF)</span> 9.6 MB · Jan 22, 2026</p>
-<p class="path">CPO-and-FiberShuffle/012226 Precision_Routing_AI_Scale.pdf</p>
-<p class="links"><a href="CPO-and-FiberShuffle/012226%20Precision_Routing_AI_Scale.pdf" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/CPO-and-FiberShuffle/012226%20Precision_Routing_AI_Scale.pdf" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/CPO-and-FiberShuffle/012226%20Precision_Routing_AI_Scale.pdf" download>Download</a></p></div></article><article class="card sky" data-cat="notes" data-search="readme readme.md cpo &amp; fiber shuffle">
-<a class="shot doc" href="CPO-and-FiberShuffle/README.md" target="_blank" rel="noopener"><span class="ext">MD</span><span>Markdown notes</span></a><div class="body"><h3>README</h3>
-<p class="meta"><span class="badge">Markdown notes</span> 1 B</p>
-<p class="path">CPO-and-FiberShuffle/README.md</p>
-<p class="links"><a href="CPO-and-FiberShuffle/README.md" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/CPO-and-FiberShuffle/README.md" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/CPO-and-FiberShuffle/README.md" download>Download</a></p></div></article></div></section><section id="data-center-in-space"><h2><span class="hl">Data Center in Space</span></h2>
-<p class="desc">Orbital compute: poster + the &#x27;AI&#x27;s Next Frontier&#x27; deck on scaling beyond the atmosphere. <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/Data-Center-in-Space" target="_blank" rel="noopener">Open folder on GitHub →</a></p>
-<div class="grid"><article class="card coral" data-cat="pdf" data-search="orbital compute ai s next frontier 020926 orbital_compute_ai_s_next_frontier.pdf data center in space">
-<a class="shot doc" href="Data-Center-in-Space/020926%20Orbital_Compute_AI_s_Next_Frontier.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span>Slide deck / report (PDF)</span></a><div class="body"><h3>Orbital Compute AI s Next Frontier</h3>
-<p class="meta"><span class="badge">Slide deck / report (PDF)</span> 11.3 MB · Feb 9, 2026</p>
-<p class="path">Data-Center-in-Space/020926 Orbital_Compute_AI_s_Next_Frontier.pdf</p>
-<p class="links"><a href="Data-Center-in-Space/020926%20Orbital_Compute_AI_s_Next_Frontier.pdf" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Data-Center-in-Space/020926%20Orbital_Compute_AI_s_Next_Frontier.pdf" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Data-Center-in-Space/020926%20Orbital_Compute_AI_s_Next_Frontier.pdf" download>Download</a></p></div></article><article class="card lavender" data-cat="image" data-search="scaling ai beyond the atmosphere 020926 scaling ai beyond the atmosphere.png data center in space">
-<a class="shot" href="Data-Center-in-Space/020926%20Scaling%20AI%20Beyond%20the%20Atmosphere.png" target="_blank" rel="noopener"><img loading="lazy" src="Data-Center-in-Space/020926%20Scaling%20AI%20Beyond%20the%20Atmosphere.png" alt="Scaling AI Beyond the Atmosphere"></a><div class="body"><h3>Scaling AI Beyond the Atmosphere</h3>
-<p class="meta"><span class="badge">Infographic image</span> 6.3 MB · Feb 9, 2026</p>
-<p class="path">Data-Center-in-Space/020926 Scaling AI Beyond the Atmosphere.png</p>
-<p class="links"><a href="Data-Center-in-Space/020926%20Scaling%20AI%20Beyond%20the%20Atmosphere.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Data-Center-in-Space/020926%20Scaling%20AI%20Beyond%20the%20Atmosphere.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Data-Center-in-Space/020926%20Scaling%20AI%20Beyond%20the%20Atmosphere.png" download>Download</a></p></div></article><article class="card sky" data-cat="notes" data-search="readme readme.md data center in space">
-<a class="shot doc" href="Data-Center-in-Space/README.md" target="_blank" rel="noopener"><span class="ext">MD</span><span>Markdown notes</span></a><div class="body"><h3>README</h3>
-<p class="meta"><span class="badge">Markdown notes</span> 1 B</p>
-<p class="path">Data-Center-in-Space/README.md</p>
-<p class="links"><a href="Data-Center-in-Space/README.md" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Data-Center-in-Space/README.md" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Data-Center-in-Space/README.md" download>Download</a></p></div></article></div></section><section id="touch-current"><h2><span class="hl">Touch Current &amp; Electrical Shock Safety</span></h2>
-<p class="desc">From biology to simulation: poster, deck, video, and the HBM comparative analysis notes. <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/Touch_Current" target="_blank" rel="noopener">Open folder on GitHub →</a></p>
-<div class="grid"><article class="card lavender" data-cat="notes" data-search="comparativeanalysishbm 012226 comparativeanalysishbm.md touch current &amp; electrical shock safety">
-<a class="shot doc" href="Touch_Current/012226%20ComparativeAnalysisHBM.md" target="_blank" rel="noopener"><span class="ext">MD</span><span>Markdown notes</span></a><div class="body"><h3>ComparativeAnalysisHBM</h3>
-<p class="meta"><span class="badge">Markdown notes</span> 16.9 KB · Jan 22, 2026</p>
-<p class="path">Touch_Current/012226 ComparativeAnalysisHBM.md</p>
-<p class="links"><a href="Touch_Current/012226%20ComparativeAnalysisHBM.md" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Touch_Current/012226%20ComparativeAnalysisHBM.md" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Touch_Current/012226%20ComparativeAnalysisHBM.md" download>Download</a></p></div></article><article class="card sky" data-cat="pdf" data-search="electrical safety from biology to simulation 012226 electrical_safety_from_biology_to_simulation.pdf touch current &amp; electrical shock safety">
-<a class="shot doc" href="Touch_Current/012226%20Electrical_Safety_From_Biology_To_Simulation.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span>Slide deck / report (PDF)</span></a><div class="body"><h3>Electrical Safety From Biology To Simulation</h3>
-<p class="meta"><span class="badge">Slide deck / report (PDF)</span> 15.0 MB · Jan 22, 2026</p>
-<p class="path">Touch_Current/012226 Electrical_Safety_From_Biology_To_Simulation.pdf</p>
-<p class="links"><a href="Touch_Current/012226%20Electrical_Safety_From_Biology_To_Simulation.pdf" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Touch_Current/012226%20Electrical_Safety_From_Biology_To_Simulation.pdf" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Touch_Current/012226%20Electrical_Safety_From_Biology_To_Simulation.pdf" download>Download</a></p></div></article><article class="card mint" data-cat="image" data-search="electricalshocksafety 012226 electricalshocksafety.png touch current &amp; electrical shock safety">
-<a class="shot" href="Touch_Current/012226%20ElectricalShockSafety.png" target="_blank" rel="noopener"><img loading="lazy" src="Touch_Current/012226%20ElectricalShockSafety.png" alt="ElectricalShockSafety"></a><div class="body"><h3>ElectricalShockSafety</h3>
-<p class="meta"><span class="badge">Infographic image</span> 6.0 MB · Jan 22, 2026</p>
-<p class="path">Touch_Current/012226 ElectricalShockSafety.png</p>
-<p class="links"><a href="Touch_Current/012226%20ElectricalShockSafety.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Touch_Current/012226%20ElectricalShockSafety.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Touch_Current/012226%20ElectricalShockSafety.png" download>Download</a></p></div></article><article class="card gold" data-cat="media" data-search="electricalsafety biology simulation electricalsafety-biology-simulation.mp4 touch current &amp; electrical shock safety">
-<video class="shot vid" controls preload="metadata" src="Touch_Current/ElectricalSafety-Biology-Simulation.mp4"></video><div class="body"><h3>ElectricalSafety Biology Simulation</h3>
-<p class="meta"><span class="badge">Video</span> 10.5 MB</p>
-<p class="path">Touch_Current/ElectricalSafety-Biology-Simulation.mp4</p>
-<p class="links"><a href="Touch_Current/ElectricalSafety-Biology-Simulation.mp4" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Touch_Current/ElectricalSafety-Biology-Simulation.mp4" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Touch_Current/ElectricalSafety-Biology-Simulation.mp4" download>Download</a></p></div></article></div></section><section id="overcurrent-protection"><h2><span class="hl">Overcurrent Protection on PCBs</span></h2>
-<p class="desc">Preventing catastrophic failure: poster, design deck, and the OCP-on-PCB notes. <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/Overcurrent-Protection" target="_blank" rel="noopener">Open folder on GitHub →</a></p>
-<div class="grid"><article class="card sky" data-cat="pdf" data-search="pcb overcurrent protection design 012226 pcb_overcurrent_protection_design.pdf overcurrent protection on pcbs">
-<a class="shot doc" href="Overcurrent-Protection/012226%20PCB_Overcurrent_Protection_Design.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span>Slide deck / report (PDF)</span></a><div class="body"><h3>PCB Overcurrent Protection Design</h3>
-<p class="meta"><span class="badge">Slide deck / report (PDF)</span> 16.2 MB · Jan 22, 2026</p>
-<p class="path">Overcurrent-Protection/012226 PCB_Overcurrent_Protection_Design.pdf</p>
-<p class="links"><a href="Overcurrent-Protection/012226%20PCB_Overcurrent_Protection_Design.pdf" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Overcurrent-Protection/012226%20PCB_Overcurrent_Protection_Design.pdf" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Overcurrent-Protection/012226%20PCB_Overcurrent_Protection_Design.pdf" download>Download</a></p></div></article><article class="card mint" data-cat="image" data-search="preventovercurrentcatastropicfailure 012226 preventovercurrentcatastropicfailure.png overcurrent protection on pcbs">
-<a class="shot" href="Overcurrent-Protection/012226%20PreventOvercurrentCatastropicFailure.png" target="_blank" rel="noopener"><img loading="lazy" src="Overcurrent-Protection/012226%20PreventOvercurrentCatastropicFailure.png" alt="PreventOvercurrentCatastropicFailure"></a><div class="body"><h3>PreventOvercurrentCatastropicFailure</h3>
-<p class="meta"><span class="badge">Infographic image</span> 6.7 MB · Jan 22, 2026</p>
-<p class="path">Overcurrent-Protection/012226 PreventOvercurrentCatastropicFailure.png</p>
-<p class="links"><a href="Overcurrent-Protection/012226%20PreventOvercurrentCatastropicFailure.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Overcurrent-Protection/012226%20PreventOvercurrentCatastropicFailure.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Overcurrent-Protection/012226%20PreventOvercurrentCatastropicFailure.png" download>Download</a></p></div></article><article class="card gold" data-cat="notes" data-search="ocp on pcb ocp-on-pcb.md overcurrent protection on pcbs">
-<a class="shot doc" href="Overcurrent-Protection/OCP-on-PCB.md" target="_blank" rel="noopener"><span class="ext">MD</span><span>Markdown notes</span></a><div class="body"><h3>OCP on PCB</h3>
-<p class="meta"><span class="badge">Markdown notes</span> 11.4 KB</p>
-<p class="path">Overcurrent-Protection/OCP-on-PCB.md</p>
-<p class="links"><a href="Overcurrent-Protection/OCP-on-PCB.md" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Overcurrent-Protection/OCP-on-PCB.md" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Overcurrent-Protection/OCP-on-PCB.md" download>Download</a></p></div></article></div></section><section id="corrosion"><h2><span class="hl">Corrosion &amp; Mixed Flowing Gas Testing</span></h2>
-<p class="desc">Source papers and phased corrosion test methodology — the evidence base behind the compliance work. <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/Corrosion" target="_blank" rel="noopener">Open folder on GitHub →</a></p>
-<div class="grid"><article class="card mint" data-cat="notes" data-search="phased corrosion test methodology phased-corrosion-test-methodology.md corrosion &amp; mixed flowing gas testing">
-<a class="shot doc" href="Corrosion/Phased-Corrosion-Test-Methodology.md" target="_blank" rel="noopener"><span class="ext">MD</span><span>Markdown notes</span></a><div class="body"><h3>Phased Corrosion Test Methodology</h3>
-<p class="meta"><span class="badge">Markdown notes</span> 16.7 KB</p>
-<p class="path">Corrosion/Phased-Corrosion-Test-Methodology.md</p>
-<p class="links"><a href="Corrosion/Phased-Corrosion-Test-Methodology.md" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Corrosion/Phased-Corrosion-Test-Methodology.md" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Corrosion/Phased-Corrosion-Test-Methodology.md" download>Download</a></p></div></article><article class="card gold" data-cat="notes" data-search="readme readme.md corrosion &amp; mixed flowing gas testing">
-<a class="shot doc" href="Corrosion/README.md" target="_blank" rel="noopener"><span class="ext">MD</span><span>Markdown notes</span></a><div class="body"><h3>README</h3>
-<p class="meta"><span class="badge">Markdown notes</span> 1 B</p>
-<p class="path">Corrosion/README.md</p>
-<p class="links"><a href="Corrosion/README.md" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Corrosion/README.md" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Corrosion/README.md" download>Download</a></p></div></article><article class="card coral" data-cat="pdf" data-search="the development and performance characteristics of mixed flowing gas test environment the_development_and_performance_characteristics_of_mixed_flowing_gas_test_environment.pdf corrosion &amp; mixed flowing gas testing">
-<a class="shot doc" href="Corrosion/The_development_and_performance_characteristics_of_mixed_flowing_gas_test_environment.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span>Slide deck / report (PDF)</span></a><div class="body"><h3>The development and performance characteristics of mixed flowing gas test environment</h3>
-<p class="meta"><span class="badge">Slide deck / report (PDF)</span> 1.5 MB</p>
-<p class="path">Corrosion/The_development_and_performance_characteristics_of_mixed_flowing_gas_test_environment.pdf</p>
-<p class="links"><a href="Corrosion/The_development_and_performance_characteristics_of_mixed_flowing_gas_test_environment.pdf" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Corrosion/The_development_and_performance_characteristics_of_mixed_flowing_gas_test_environment.pdf" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Corrosion/The_development_and_performance_characteristics_of_mixed_flowing_gas_test_environment.pdf" download>Download</a></p></div></article><article class="card lavender" data-cat="pdf" data-search="the effect of test environment on the creep of base metal surface films over precious metal inlays the_effect_of_test_environment_on_the_creep_of_base_metal_surface_films_over_precious_metal_inlays.pdf corrosion &amp; mixed flowing gas testing">
-<a class="shot doc" href="Corrosion/The_effect_of_test_environment_on_the_creep_of_base_metal_surface_films_over_precious_metal_inlays.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span>Slide deck / report (PDF)</span></a><div class="body"><h3>The effect of test environment on the creep of base metal surface films over precious metal inlays</h3>
-<p class="meta"><span class="badge">Slide deck / report (PDF)</span> 699.9 KB</p>
-<p class="path">Corrosion/The_effect_of_test_environment_on_the_creep_of_base_metal_surface_films_over_precious_metal_inlays.pdf</p>
-<p class="links"><a href="Corrosion/The_effect_of_test_environment_on_the_creep_of_base_metal_surface_films_over_precious_metal_inlays.pdf" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Corrosion/The_effect_of_test_environment_on_the_creep_of_base_metal_surface_films_over_precious_metal_inlays.pdf" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Corrosion/The_effect_of_test_environment_on_the_creep_of_base_metal_surface_films_over_precious_metal_inlays.pdf" download>Download</a></p></div></article></div></section><section id="notebooklm-process"><h2><span class="hl">NotebookLM Process — How These Were Made</span></h2>
-<p class="desc">The workflow itself: prompts, cheat sheet, and NotebookLM-to-video in MP4/PDF/PPTX. <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/NotebookLM_Process" target="_blank" rel="noopener">Open folder on GitHub →</a></p>
-<div class="grid"><article class="card gold" data-cat="notes" data-search="futuretech 012226 futuretech notebooklm process — how these were made">
-<a class="shot doc" href="NotebookLM_Process/012226%20FutureTech" target="_blank" rel="noopener"><span class="ext">TXT</span><span>Text / prompt file</span></a><div class="body"><h3>FutureTech</h3>
-<p class="meta"><span class="badge">Text / prompt file</span> 426 B · Jan 22, 2026</p>
-<p class="path">NotebookLM_Process/012226 FutureTech</p>
-<p class="links"><a href="NotebookLM_Process/012226%20FutureTech" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/012226%20FutureTech" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/NotebookLM_Process/012226%20FutureTech" download>Download</a></p></div></article><article class="card coral" data-cat="notes" data-search="llm infographic 012326 llm-infographic notebooklm process — how these were made">
-<a class="shot doc" href="NotebookLM_Process/012326%20LLM-Infographic" target="_blank" rel="noopener"><span class="ext">TXT</span><span>Text / prompt file</span></a><div class="body"><h3>LLM Infographic</h3>
-<p class="meta"><span class="badge">Text / prompt file</span> 2.0 KB · Jan 23, 2026</p>
-<p class="path">NotebookLM_Process/012326 LLM-Infographic</p>
-<p class="links"><a href="NotebookLM_Process/012326%20LLM-Infographic" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/012326%20LLM-Infographic" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/NotebookLM_Process/012326%20LLM-Infographic" download>Download</a></p></div></article><article class="card lavender" data-cat="notes" data-search="markdown cheat sheet 012326-markdown-cheat-sheet.md notebooklm process — how these were made">
-<a class="shot doc" href="NotebookLM_Process/012326-Markdown-Cheat-Sheet.md" target="_blank" rel="noopener"><span class="ext">MD</span><span>Markdown notes</span></a><div class="body"><h3>Markdown Cheat Sheet</h3>
-<p class="meta"><span class="badge">Markdown notes</span> 2.7 KB · Jan 23, 2026</p>
-<p class="path">NotebookLM_Process/012326-Markdown-Cheat-Sheet.md</p>
-<p class="links"><a href="NotebookLM_Process/012326-Markdown-Cheat-Sheet.md" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/012326-Markdown-Cheat-Sheet.md" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/NotebookLM_Process/012326-Markdown-Cheat-Sheet.md" download>Download</a></p></div></article><article class="card sky" data-cat="media" data-search="notebooklm to video notebooklm to video.mp4 notebooklm process — how these were made">
-<video class="shot vid" controls preload="metadata" src="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.mp4"></video><div class="body"><h3>NotebookLM to Video</h3>
-<p class="meta"><span class="badge">Video</span> 2.0 MB</p>
-<p class="path">NotebookLM_Process/020326 NotebookLM-to-video/NotebookLM to Video.mp4</p>
-<p class="links"><a href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.mp4" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.mp4" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.mp4" download>Download</a></p></div></article><article class="card mint" data-cat="pdf" data-search="notebooklm to video notebooklm to video.pdf notebooklm process — how these were made">
-<a class="shot doc" href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span>Slide deck / report (PDF)</span></a><div class="body"><h3>NotebookLM to Video</h3>
-<p class="meta"><span class="badge">Slide deck / report (PDF)</span> 119.8 KB</p>
-<p class="path">NotebookLM_Process/020326 NotebookLM-to-video/NotebookLM to Video.pdf</p>
-<p class="links"><a href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pdf" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pdf" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pdf" download>Download</a></p></div></article><article class="card gold" data-cat="slides" data-search="notebooklm to video notebooklm to video.pptx notebooklm process — how these were made">
-<a class="shot doc" href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pptx" target="_blank" rel="noopener"><span class="ext">PPTX</span><span>Slides (PowerPoint)</span></a><div class="body"><h3>NotebookLM to Video</h3>
-<p class="meta"><span class="badge">Slides (PowerPoint)</span> 205.8 KB</p>
-<p class="path">NotebookLM_Process/020326 NotebookLM-to-video/NotebookLM to Video.pptx</p>
-<p class="links"><a href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pptx" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pptx" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pptx" download>Download</a></p></div></article><article class="card coral" data-cat="notes" data-search="readme readme.md notebooklm process — how these were made">
-<a class="shot doc" href="NotebookLM_Process/README.md" target="_blank" rel="noopener"><span class="ext">MD</span><span>Markdown notes</span></a><div class="body"><h3>README</h3>
-<p class="meta"><span class="badge">Markdown notes</span> 1 B</p>
-<p class="path">NotebookLM_Process/README.md</p>
-<p class="links"><a href="NotebookLM_Process/README.md" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/README.md" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/NotebookLM_Process/README.md" download>Download</a></p></div></article></div></section><section id="notebooklm-prompt"><h2><span class="hl">NotebookLM Prompts</span></h2>
-<p class="desc">Prompt-flow artwork for turning sources into video. <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/NotebookLM_Prompt" target="_blank" rel="noopener">Open folder on GitHub →</a></p>
-<div class="grid"><article class="card coral" data-cat="image" data-search="notebooklm to video flow 020926 notebooklm-to-video-flow.png notebooklm prompts">
-<a class="shot" href="NotebookLM_Prompt/020926%20NotebookLM-to-Video-Flow.png" target="_blank" rel="noopener"><img loading="lazy" src="NotebookLM_Prompt/020926%20NotebookLM-to-Video-Flow.png" alt="NotebookLM to Video Flow"></a><div class="body"><h3>NotebookLM to Video Flow</h3>
-<p class="meta"><span class="badge">Infographic image</span> 1.4 MB · Feb 9, 2026</p>
-<p class="path">NotebookLM_Prompt/020926 NotebookLM-to-Video-Flow.png</p>
-<p class="links"><a href="NotebookLM_Prompt/020926%20NotebookLM-to-Video-Flow.png" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Prompt/020926%20NotebookLM-to-Video-Flow.png" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/NotebookLM_Prompt/020926%20NotebookLM-to-Video-Flow.png" download>Download</a></p></div></article></div></section><section id="root"><h2><span class="hl">Repo Root</span></h2>
-<p class="desc">README, license, and this roadmap page. <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports" target="_blank" rel="noopener">Open folder on GitHub →</a></p>
-<div class="grid"><article class="card lavender" data-cat="notes" data-search="index index.html repo root">
-<a class="shot doc" href="index.html" target="_blank" rel="noopener"><span class="ext">HTML</span><span>Web page</span></a><div class="body"><h3>index</h3>
-<p class="meta"><span class="badge">Web page</span> 1.7 KB</p>
-<p class="path">index.html</p>
-<p class="links"><a href="index.html" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/index.html" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/index.html" download>Download</a></p></div></article><article class="card sky" data-cat="notes" data-search="license license repo root">
-<a class="shot doc" href="LICENSE" target="_blank" rel="noopener"><span class="ext">TXT</span><span>Text / prompt file</span></a><div class="body"><h3>LICENSE</h3>
-<p class="meta"><span class="badge">Text / prompt file</span> 6.9 KB</p>
-<p class="path">LICENSE</p>
-<p class="links"><a href="LICENSE" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/LICENSE" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/LICENSE" download>Download</a></p></div></article><article class="card mint" data-cat="notes" data-search="readme readme.md repo root">
-<a class="shot doc" href="README.md" target="_blank" rel="noopener"><span class="ext">MD</span><span>Markdown notes</span></a><div class="body"><h3>README</h3>
-<p class="meta"><span class="badge">Markdown notes</span> 138 B</p>
-<p class="path">README.md</p>
-<p class="links"><a href="README.md" target="_blank" rel="noopener">View</a> <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/README.md" target="_blank" rel="noopener">GitHub</a> <a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/README.md" download>Download</a></p></div></article></div></section>
-<footer><p>“Sources in, story out — every poster starts as evidence.”</p>
-<p>Roadmap rebuilt Dec 25, 2026 · <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports">btaira/notebookLM_Infographics-Slides-Reports</a> · <a href="https://btaira.github.io/ai-github-pages/">All GitHub Pages sites</a></p></footer>
-</main><script>
-const tb=document.getElementById('themeBtn');const themes=['auto','light','dark'];
-function showTheme(){const t=document.documentElement.dataset.theme||'auto';tb.textContent='Theme: '+t[0].toUpperCase()+t.slice(1)}
-tb.onclick=()=>{const cur=document.documentElement.dataset.theme||'auto';const next=themes[(themes.indexOf(cur)+1)%3];
-if(next==='auto'){delete document.documentElement.dataset.theme;try{localStorage.removeItem('nb-theme')}catch(e){}}
-else{document.documentElement.dataset.theme=next;try{localStorage.setItem('nb-theme',next)}catch(e){}}showTheme()};showTheme();
-const q=document.getElementById('q');let f='all';
-function apply(){const s=q.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{
-c.classList.toggle('hidden',!((f==='all'||c.dataset.cat===f||(f==='media'&&c.dataset.cat==='slides'))&&c.dataset.search.includes(s)))});
-document.querySelectorAll('section').forEach(sec=>{sec.classList.toggle('hidden',![...sec.querySelectorAll('.card')].some(c=>!c.classList.contains('hidden')))})}
-q.addEventListener('input',apply);
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()});
-// Pop-out: ~3x desktop / 2x tablet / 1.4x mobile, capped to viewport, edge-aware origin locked on entry (no shake).
-function armPop(el){const r=el.getBoundingClientRect();if(!r.width)return;
-let want=innerWidth>=1024?3:innerWidth>=640?2:1.4;
-let s=Math.min(want,(innerWidth-24)/r.width,(innerHeight-24)/r.height);s=Math.max(s,1);
-const dw=r.width*(s-1),dh=r.height*(s-1),cl=v=>Math.min(1,Math.max(0,v));
-const ox=dw?cl((r.left-12)/dw):.5,oy=dh?cl((r.top-12)/dh):.5;
-el.style.setProperty('--pop',s.toFixed(3));el.style.transformOrigin=(ox*100).toFixed(1)+'% '+(oy*100).toFixed(1)+'%';}
-document.querySelectorAll('a.shot:not(.doc)').forEach(el=>{
-el.addEventListener('pointerenter',()=>armPop(el));
-el.addEventListener('focus',()=>armPop(el));
-let timer=null,long=false;
-el.addEventListener('touchstart',()=>{long=false;timer=setTimeout(()=>{long=true;armPop(el);el.classList.add('pop')},450)},{passive:true});
-const end=()=>{clearTimeout(timer);el.classList.remove('pop')};
-el.addEventListener('touchend',end);el.addEventListener('touchcancel',end);
-el.addEventListener('touchmove',()=>clearTimeout(timer),{passive:true});
-el.addEventListener('click',e=>{if(long){e.preventDefault();long=false}});
-el.addEventListener('contextmenu',e=>{if(el.classList.contains('pop'))e.preventDefault()});});
-</script></body></html>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#fffdf7;--surface:#fffefa;--ink:#101b45;--text:#475471;--rule:#d9d9ce;--blue:#135a99;--marker:#ffe34d;--dot:#2a5d9b18;--pad:clamp(18px,5vw,80px)}
+:root[data-theme=dark]{color-scheme:dark;--paper:#101a34;--surface:#172647;--ink:#fffdf7;--text:#cbd6ed;--rule:#384969;--blue:#8ddaff;--dot:#a4caff22}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{color:var(--blue)}
+:focus-visible{outline:3px solid #138de5;outline-offset:3px}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.wrap{width:min(1260px,100% - 2 * var(--pad));margin-inline:auto}
+.top,.brand,.nav,.nav a,.control,.tabs,.topline,.views,.format,.actions,.actions a,.meta,.foot,.viewerbar,.tools,.browse{display:flex;align-items:center}
+.top,.topline,.viewerbar,.foot{justify-content:space-between}
+header{border-bottom:1px solid var(--rule)}
+.top{height:74px;gap:10px}
+.brand{gap:11px;font-weight:800;font-size:22px;letter-spacing:-1px}
+.brand svg{width:38px;height:43px;color:#101b45;transform:rotate(-7deg)}
+.nav,.nav a{gap:8px;font-size:14px;font-weight:700}
+.nav{gap:26px}
+.nav a svg{width:18px}
+.control{position:relative;gap:9px;font-weight:600;font-size:14px}
+.control select{appearance:none;background:transparent;border:0;width:100%;padding:0 28px 0 0;min-height:40px}
+.control option{background:var(--surface);color:var(--ink)}
+.control svg:last-child{position:absolute;right:5px;width:16px;pointer-events:none}
+.nav .control{padding-left:21px;border-left:1px solid var(--rule)}
+.nav select{min-height:28px}
+.hero{position:relative;display:grid;grid-template-columns:1.02fr 1fr;align-items:center;padding:clamp(32px,3.5vw,56px) 0;gap:12px}
+.hero:before{content:"";position:absolute;inset:0 calc(-1 * var(--pad));z-index:-1;background:radial-gradient(var(--dot) 1px,transparent 1.15px) 0 0/18px 18px;mask-image:linear-gradient(90deg,transparent 5%,#000 60%,#000 90%,transparent)}
+.hero img{width:100%;height:auto;display:block;transform:rotate(-2deg)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(42px,5.18vw,74px);font-weight:900;letter-spacing:-.061em;line-height:1.03}
+mark{background:none;position:relative;color:inherit;white-space:nowrap}
+mark:before{content:'';position:absolute;z-index:-1;inset:58% -4% 5%;transform:rotate(-2deg);background:var(--marker);clip-path:polygon(1% 8%,74% 2%,100% 7%,98% 23%,100% 35%,98% 60%,99% 88%,57% 94%,0 99%,2% 73%,0 60%,2% 33%)}
+[data-theme=dark] mark:before{inset:90% -2% 0}
+.hero p{color:var(--text);font-size:clamp(16px,1.38vw,19px);max-width:48ch;line-height:1.55;margin-top:21px;text-wrap:pretty}
+.browse{gap:16px;border-block:1px solid var(--rule);padding:15px 0;justify-content:space-between}
+.tabs{gap:5px;flex-wrap:wrap}
+.format{font-size:14px;font-weight:700;gap:7px;padding:10px 11px;border-radius:10px;min-height:44px;white-space:nowrap}
+.format svg{width:18px}
+.format:hover,.views button:hover,.actions a:hover{background:var(--dot)}
+.format[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.format small{font-size:12px;font-weight:600;opacity:.82}
+.tools{min-width:0;gap:10px;flex:1;justify-content:flex-end}
+.tools .control{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:0 12px;height:44px}
+.tools .control:focus-within{outline:2px solid var(--blue)}
+.tools .control :focus-visible{outline:none}
+.tools .control svg{color:var(--text);width:18px}
+.tools .control svg:last-child{right:12px}
+.tools select{width:116px;text-overflow:ellipsis}
+.find{width:min(280px,100%);min-width:0}
+.find input{min-width:0;width:100%;border:0;background:transparent;height:100%}
+input::placeholder{color:var(--text);font-weight:450}
+.topline{gap:14px;margin:32px 0 18px}
+h2{min-width:0;font-size:clamp(24px,2.1vw,31px);font-weight:800;letter-spacing:-.045em;line-height:1.25;scroll-margin:20px}
+h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.count{font-size:14px;letter-spacing:0;border-radius:20px;padding:4px 10px;background:#d3eef8;color:#123755;vertical-align:middle;margin-left:9px;font-weight:750;display:inline-block}
+.views{gap:2px;background:var(--surface);padding:3px;border:1px solid var(--rule);border-radius:10px;margin-left:auto}
+.views button{border-radius:6px;width:36px;height:32px;display:grid;place-items:center;color:var(--text)}
+.views svg{width:18px}
+.views [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.hint{margin-left:10px;font:700 22px/1.1 Caveat,cursive;color:var(--blue);display:flex;align-items:center;gap:7px;transform:rotate(-2deg)}
+.hint svg{width:36px;height:25px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.card{display:flex;flex-direction:column;min-width:0;background:var(--surface);border-radius:15px;border:1px solid var(--rule);box-shadow:0 3px 5px #101b4507;overflow:hidden}
+.thumb{position:relative;display:grid;place-items:center;background:var(--tint);color:#101b45;isolation:isolate;aspect-ratio:1.12;overflow:hidden;width:100%;border-bottom:1px solid var(--rule)}
+.thumb:before{content:'';position:absolute;inset:0;background:radial-gradient(#101b4522 .75px,transparent 1px) 0 0/12px 12px;z-index:-1}
+.thumb img{width:86%;position:absolute;top:9%;transform:rotate(-3deg);box-shadow:1px 2px 8px #12223f42;background:white}
+.card:nth-child(even) img{transform:rotate(3deg)}
+.thumb.wide img{width:91%;top:auto}
+.thumb:focus-visible{outline-offset:-4px}
+.thumb .stamp{display:grid;place-items:center;align-content:center;gap:12px;font-size:16px;letter-spacing:.05em;font-weight:800}
+.stamp svg{width:56px;height:56px;stroke-width:1.4}
+video.thumb{background:#101b45;display:block;object-fit:contain}
+audio{width:94%;position:absolute;bottom:10px;height:38px}
+.info{padding:16px 17px 13px;display:flex;flex-direction:column;flex:1;min-width:0}
+.meta{color:var(--text);gap:8px;font-size:12px;margin-bottom:7px;font-weight:500}
+.type{font-weight:800;letter-spacing:.055em;font-size:11px;text-transform:uppercase;color:var(--blue)}
+h3{font-size:18px;line-height:1.3;font-weight:750;letter-spacing:-.025em;margin-bottom:16px;overflow-wrap:anywhere}
+.actions{gap:4px;margin-top:auto;padding-top:10px;border-top:1px solid var(--rule)}
+.actions a{border-radius:7px;justify-content:center;gap:6px;min-width:34px;height:34px;font-size:14px;color:var(--text)}
+.actions svg{width:17px}
+.actions .open{color:var(--blue);margin-right:auto;font-weight:700;padding:0 6px}
+.open svg{width:15px}
+section+section{margin-top:46px}
+section:not(.first) .views,section:not(.first) .hint{display:none}
+section:not(.first) .topline{padding-top:24px;border-top:1px dashed var(--rule)}
+.list .grid,#root .grid{grid-template-columns:minmax(0,1fr);gap:8px}
+:is(.list,#root) .card{flex-direction:row;align-items:center;border-radius:10px;padding:8px 13px;gap:15px}
+:is(.list,#root) .thumb{width:64px;flex:none;aspect-ratio:1;border:0;border-radius:6px}
+.list video.thumb,.list .sound{width:190px;height:100px}
+:is(.list,#root) .stamp{font-size:11px;gap:3px}
+:is(.list,#root) .stamp svg{height:27px;width:27px}
+:is(.list,#root) .info{display:grid;grid-template-columns:1fr auto;padding:0;align-items:center;column-gap:12px}
+:is(.list,#root) h3{font-size:16px;margin:0}
+:is(.list,#root) .meta{margin-bottom:2px}
+:is(.list,#root) .actions{grid-column:2;grid-row:1/3;margin:0;padding:0;border:none}
+:is(.list,#root) .open{margin-right:10px}
+#empty{text-align:center;padding:72px 0}
+#empty button{color:var(--blue);text-decoration:underline;font-weight:650}
+#empty button{margin:16px}
+.foot{border-top:1px solid var(--rule);margin-top:52px;padding:22px 0 36px;gap:16px;font-size:14px;color:var(--text);flex-wrap:wrap}
+.foot a{color:var(--blue);font-weight:700}
+#peek{position:fixed;pointer-events:none;z-index:10;object-fit:contain;filter:drop-shadow(0 8px 18px #0813315c)}
+dialog{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#0b1223f7;color:#fff}
+dialog[open]{display:flex;flex-direction:column}
+body:has(dialog[open]){overflow:hidden}
+.viewerbar{padding:10px 20px;gap:12px;background:#111d35}
+.viewerbar strong{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.viewerbar :is(button,a){display:grid;place-items:center;border-radius:8px;min-width:42px;height:42px;color:white}
+.viewerbar :is(button,a):hover{background:#ffffff22}
+#stage{flex:1;min-height:0;overflow:auto;text-align:center}
+#stage img{display:block;margin:auto;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+#stage.zoom img{height:auto;width:max(100%,1100px);cursor:zoom-out}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1210px){
+.browse{flex-wrap:wrap;gap:10px}.tools{flex:1 0 100%;order:-1}.find{width:auto;flex:1}.tools select{width:176px}
+.grid{gap:18px}.info{padding:13px}.format{padding:8px 12px}.topline{margin-top:24px}
+}
+@media(max-width:990px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{gap:15px}.hero p{font-size:16px}.hero{grid-template-columns:1.15fr 1fr}.hero h1{font-size:5.45vw}}
+@media(max-width:760px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.top{height:62px}.nav{gap:12px}.nav a{font-size:0;gap:0;min-width:28px;justify-content:center;height:40px}.nav a svg{width:21px}
+.nav .control{border:0;padding:0;gap:0}.nav .control select{position:absolute;inset:0;opacity:0;z-index:1;min-height:0}.nav .control{width:30px;height:40px;justify-content:center}.nav .control:focus-within{outline:2px solid var(--blue)}.nav .control svg:last-child{display:none}
+.brand{font-size:19px;gap:7px}.brand svg{width:31px}.tabs{gap:4px;width:100%}.format{font-size:13px;padding:8px;gap:5px}.format small{display:none}
+.hero{display:flex;flex-direction:column;text-align:center;gap:17px;padding:27px 0 19px}.hero h1{font-size:clamp(36px,10.2vw,58px)}.hero p{margin:13px auto 0;font-size:15px;max-width:41ch}.hero img{width:min(85%,390px)}
+.tools select{width:105px}.hint{display:none}.tools .control{padding:0 10px;gap:6px}.tools{gap:7px}
+:is(.list,#root) .card{padding:10px;gap:10px}:is(.list,#root) .info{display:flex;align-items:start}:is(.list,#root) .actions{padding-top:5px}
+.list video.thumb,.list .sound{width:100%;height:160px}.list .card:has(video,.sound){display:block}.list .card:has(video,.sound) .info{margin-top:10px}
+.viewerbar{gap:1px;padding:6px}.viewerbar strong{font-size:14px}
+}
+@media(max-width:560px){
+.grid{gap:14px}.format{flex-direction:column;gap:4px;font-size:11px;flex:auto;padding:8px 3px}.format svg{height:17px}.tabs{flex-wrap:nowrap}.browse{padding:12px 0 9px}.tools .control{font-size:13px}
+h2{font-size:22px}.topline{gap:6px;margin:20px 0 14px}.count{font-size:12px;margin-left:5px;padding:3px 7px}.views button{width:31px}.views{flex:none}
+.card{border-radius:11px}.info{padding:10px}.thumb{aspect-ratio:.86}.thumb img{width:90%}.meta{font-size:10px;gap:5px;flex-wrap:wrap}.type{font-size:9px;letter-spacing:.02em}
+h3{font-size:15px;margin-bottom:10px}.actions{gap:0;padding-top:6px}.actions .open{font-size:13px;padding:0 3px}.actions .open svg{display:none}
+.nav{gap:5px}.tools select{width:93px}.tools .control svg:last-child{right:8px}.viewerbar strong{max-width:40vw}.foot{font-size:13px}
+.card:has(video,.sound){grid-column:1/-1}video.thumb,.sound{aspect-ratio:16/9}
+}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.format{font-size:10px}.brand{font-size:17px}.tools .control{padding:0 6px}.tools select{width:85px}.nav{gap:1px}}
+@media(hover:none){.hint{display:none}}
+section:target{scroll-margin-top:24px}
+.thumb:focus-visible{outline:3px solid #138de5}
+@media(max-width:450px){.hero h1{font-size:10.3vw}.tools .control:not(.find) svg:first-child{display:none}.actions a{min-width:32px}.meta .type{font-size:9px}}
+</style>
+</head>
+<body id="top">
+<svg style="display:none" aria-hidden="true"><symbol id="i-tiles" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2zM3 17l5-5 4 4 4-6 5 6M10 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 1 0 3 0"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M5 3h10l5 5v13H5zM14 3v6h6M9 13h7M9 17h5"/></symbol><symbol id="i-media" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z"/></symbol><symbol id="i-notes" viewBox="0 0 24 24"><path d="M12 4H4v16h16v-8M9 15l1-4L19 2l3 3-9 9zM16 5l3 3"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16l5 5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6h12v12"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.6 14A9 9 0 0 1 10 3a9 9 0 1 0 10.6 11"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2v20"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path d="M9 22v-3.6c0-.9.1-1.4.6-1.9-3.7-.5-7.2-1.6-7.2-7A5.5 5.5 0 0 1 4 5.6 5.2 5.2 0 0 1 4.1 2S5.6 1.6 8 3.4a14 14 0 0 1 8 0C18.4 1.6 19.9 2 19.9 2a5.2 5.2 0 0 1 .1 3.6 5.5 5.5 0 0 1 1.6 3.9c0 5.4-3.5 6.5-7.2 7 .5.5.6 1.1.6 2V22M9 19.5c-4.8 1.7-4.6-2.7-7-2.7"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol><symbol id="i-zoom" viewBox="0 0 24 24"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16l5 5M7 10.5h7M10.5 7v7"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-all" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol></svg>
+<header><div class="wrap top">
+<a class="brand" href="./"><svg aria-hidden="true" viewBox="0 0 40 44" stroke-width="2.2"><rect x="8" y="6" width="28" height="35" rx="4" fill="#fff"/><rect x="5" y="3" width="28" height="34" rx="4" fill="#85d4fa"/><path d="M3 10h6m-6 7h6m-6 7h6m-6 7h6M14 12h12M14 17h8"/><path d="M20 26h8v14l-4-3-4 3z" fill="#ffe34d"/></svg>NotebookLM Library</a>
+<nav class="nav" aria-label="Site">
+<a href="https://btaira.github.io/ai-github-pages/" aria-label="All sites"><svg aria-hidden="true"><use href="#i-tiles"/></svg>All sites</a>
+<a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports" aria-label="GitHub repository"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+<label class="control" title="Color theme"><svg aria-hidden="true"><use href="#i-sun"/></svg><select id="theme" aria-label="Color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="auto">Auto</option></select><svg aria-hidden="true"><use href="#i-down"/></svg></label>
+</nav></div></header>
+<main class="wrap">
+<div class="hero">
+<div><h1>Infographics,<br>Slides &amp; <mark>Reports</mark></h1>
+<p>Explore AI, hardware, and electrical safety through illustrated guides, slide decks, and the research behind them.</p></div>
+<img src="assets/notebook.png" width="1881" height="836" fetchpriority="high" alt="An open engineering notebook with a processor sketch, charts, and a satellite in orbit">
+</div>
+<div class="browse">
+<div class="tabs" role="group" aria-label="Filter by format"><button class="format" data-kind="all" aria-pressed="true"><svg aria-hidden="true"><use href="#i-all"/></svg>All files <small>57</small></button><button class="format" data-kind="image" aria-pressed="false"><svg aria-hidden="true"><use href="#i-image"/></svg>Infographics <small>27</small></button><button class="format" data-kind="pdf" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pdf"/></svg>PDFs <small>11</small></button><button class="format" data-kind="media" aria-pressed="false"><svg aria-hidden="true"><use href="#i-media"/></svg>Media <small>5</small></button><button class="format" data-kind="notes" aria-pressed="false"><svg aria-hidden="true"><use href="#i-notes"/></svg>Notes <small>14</small></button></div>
+<div class="tools">
+<label class="control find"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Search library…" aria-label="Search library"></label>
+<label class="control"><svg aria-hidden="true"><use href="#i-folder"/></svg><select aria-label="Filter by topic" id="topic"><option value="">All topics</option><option value="infographics">Infographics Gallery</option><option value="opticalcircuitswitching">Optical Switching &amp; Ironwood</option><option value="cpo-and-fibershuffle">CPO &amp; Fiber Shuffle</option><option value="data-center-in-space">Data Center in Space</option><option value="touch-current">Touch Current &amp; Electrical Shock</option><option value="overcurrent-protection">PCB Overcurrent Protection</option><option value="corrosion">Corrosion &amp; Mixed Flowing Gas</option><option value="notebooklm-process">NotebookLM Process</option><option value="notebooklm-prompt">NotebookLM Prompts</option><option value="root">Repository Files</option></select><svg aria-hidden="true"><use href="#i-down"/></svg></label>
+</div></div>
+<p id="status" class="sr" role="status"></p>
+<div id="catalog">
+<section id="infographics" class="first">
+<div class="topline"><h2><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/Infographics" title="Open folder on GitHub">Infographics Gallery</a><span class="count">18</span></h2>
+<span class="hint"><svg aria-hidden="true" viewBox="0 0 36 25"><path d="M34 3Q28 20 3 17m8-7-9 7 10 6"/></svg>Hover to preview</span><div class="views" role="group" aria-label="Layout"><button aria-label="Grid view" aria-pressed="true"><svg aria-hidden="true"><use href="#i-tiles"/></svg></button><button aria-label="List view" aria-pressed="false"><svg aria-hidden="true"><use href="#i-list"/></svg></button></div>
+</div>
+<div class="grid">
+<article class="card" data-kind="image" style="--tint:#cceafa" title="Infographics/Harness Engineering Dec26.png">
+<a class="thumb" href="Infographics/Harness%20Engineering%20Dec26.png" aria-label="Open Harness Engineering" data-poster><img src="Infographics/Harness%20Engineering%20Dec26.png" alt="Harness Engineering" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 3.1 MB</div>
+<h3><a href="Infographics/Harness%20Engineering%20Dec26.png" target="_blank" rel="noopener">Harness Engineering</a></h3>
+<div class="actions"><a class="open" href="Infographics/Harness%20Engineering%20Dec26.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Harness%20Engineering%20Dec26.png" target="_blank" rel="noopener" aria-label="View Harness Engineering on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Harness%20Engineering%20Dec26.png" download aria-label="Download Harness Engineering"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#d2f1db" title="Infographics/AI Workspace, RAG and Agents Dec26.png">
+<a class="thumb" href="Infographics/AI%20Workspace%2C%20RAG%20and%20Agents%20Dec26.png" aria-label="Open AI Workspace, RAG &amp; Agents" data-poster><img src="Infographics/AI%20Workspace%2C%20RAG%20and%20Agents%20Dec26.png" alt="AI Workspace, RAG &amp; Agents" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 1.9 MB</div>
+<h3><a href="Infographics/AI%20Workspace%2C%20RAG%20and%20Agents%20Dec26.png" target="_blank" rel="noopener">AI Workspace, RAG &amp; Agents</a></h3>
+<div class="actions"><a class="open" href="Infographics/AI%20Workspace%2C%20RAG%20and%20Agents%20Dec26.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/AI%20Workspace%2C%20RAG%20and%20Agents%20Dec26.png" target="_blank" rel="noopener" aria-label="View AI Workspace, RAG &amp; Agents on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/AI%20Workspace%2C%20RAG%20and%20Agents%20Dec26.png" download aria-label="Download AI Workspace, RAG &amp; Agents"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#ffdfc4" title="Infographics/Mastery_ The Path to Creative Excellence.png">
+<a class="thumb" href="Infographics/Mastery_%20The%20Path%20to%20Creative%20Excellence.png" aria-label="Open Mastery — The Path to Creative Excellence" data-poster><img src="Infographics/Mastery_%20The%20Path%20to%20Creative%20Excellence.png" alt="Mastery — The Path to Creative Excellence" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 3.0 MB</div>
+<h3><a href="Infographics/Mastery_%20The%20Path%20to%20Creative%20Excellence.png" target="_blank" rel="noopener">Mastery — The Path to Creative Excellence</a></h3>
+<div class="actions"><a class="open" href="Infographics/Mastery_%20The%20Path%20to%20Creative%20Excellence.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Mastery_%20The%20Path%20to%20Creative%20Excellence.png" target="_blank" rel="noopener" aria-label="View Mastery — The Path to Creative Excellence on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Mastery_%20The%20Path%20to%20Creative%20Excellence.png" download aria-label="Download Mastery — The Path to Creative Excellence"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#e4dcfa" title="Infographics/Sony a6700.png">
+<a class="thumb" href="Infographics/Sony%20a6700.png" aria-label="Open Sony a6700" data-poster><img src="Infographics/Sony%20a6700.png" alt="Sony a6700" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 2.6 MB</div>
+<h3><a href="Infographics/Sony%20a6700.png" target="_blank" rel="noopener">Sony a6700</a></h3>
+<div class="actions"><a class="open" href="Infographics/Sony%20a6700.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Sony%20a6700.png" target="_blank" rel="noopener" aria-label="View Sony a6700 on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Sony%20a6700.png" download aria-label="Download Sony a6700"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#ffedb5" title="Infographics/AI Model Evidence Guide infographic.jpg">
+<a class="thumb" href="Infographics/AI%20Model%20Evidence%20Guide%20infographic.jpg" aria-label="Open AI Model Evidence Guide" data-poster><img src="Infographics/AI%20Model%20Evidence%20Guide%20infographic.jpg" alt="AI Model Evidence Guide" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 789.7 KB</div>
+<h3><a href="Infographics/AI%20Model%20Evidence%20Guide%20infographic.jpg" target="_blank" rel="noopener">AI Model Evidence Guide</a></h3>
+<div class="actions"><a class="open" href="Infographics/AI%20Model%20Evidence%20Guide%20infographic.jpg" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/AI%20Model%20Evidence%20Guide%20infographic.jpg" target="_blank" rel="noopener" aria-label="View AI Model Evidence Guide on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/AI%20Model%20Evidence%20Guide%20infographic.jpg" download aria-label="Download AI Model Evidence Guide"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#fbd5da" title="Infographics/Abliteration Guide.PNG">
+<a class="thumb" href="Infographics/Abliteration%20Guide.PNG" aria-label="Open Abliteration Guide" data-poster><img src="Infographics/Abliteration%20Guide.PNG" alt="Abliteration Guide" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 2.0 MB</div>
+<h3><a href="Infographics/Abliteration%20Guide.PNG" target="_blank" rel="noopener">Abliteration Guide</a></h3>
+<div class="actions"><a class="open" href="Infographics/Abliteration%20Guide.PNG" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Abliteration%20Guide.PNG" target="_blank" rel="noopener" aria-label="View Abliteration Guide on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Abliteration%20Guide.PNG" download aria-label="Download Abliteration Guide"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#cceafa" title="Infographics/Cisco PQC Dec26.png">
+<a class="thumb wide" href="Infographics/Cisco%20PQC%20Dec26.png" aria-label="Open Cisco PQC" data-poster><img src="Infographics/Cisco%20PQC%20Dec26.png" alt="Cisco PQC" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 2.9 MB</div>
+<h3><a href="Infographics/Cisco%20PQC%20Dec26.png" target="_blank" rel="noopener">Cisco PQC</a></h3>
+<div class="actions"><a class="open" href="Infographics/Cisco%20PQC%20Dec26.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Cisco%20PQC%20Dec26.png" target="_blank" rel="noopener" aria-label="View Cisco PQC on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Cisco%20PQC%20Dec26.png" download aria-label="Download Cisco PQC"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#d2f1db" title="Infographics/Local AI Model Formats.PNG">
+<a class="thumb" href="Infographics/Local%20AI%20Model%20Formats.PNG" aria-label="Open Local AI Model Formats" data-poster><img src="Infographics/Local%20AI%20Model%20Formats.PNG" alt="Local AI Model Formats" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 2.2 MB</div>
+<h3><a href="Infographics/Local%20AI%20Model%20Formats.PNG" target="_blank" rel="noopener">Local AI Model Formats</a></h3>
+<div class="actions"><a class="open" href="Infographics/Local%20AI%20Model%20Formats.PNG" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Local%20AI%20Model%20Formats.PNG" target="_blank" rel="noopener" aria-label="View Local AI Model Formats on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Local%20AI%20Model%20Formats.PNG" download aria-label="Download Local AI Model Formats"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#ffdfc4" title="Infographics/BT Life Framework 2.0 Dec26.png">
+<a class="thumb" href="Infographics/BT%20Life%20Framework%202.0%20Dec26.png" aria-label="Open Life Framework 2.0" data-poster><img src="Infographics/BT%20Life%20Framework%202.0%20Dec26.png" alt="Life Framework 2.0" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 2.6 MB</div>
+<h3><a href="Infographics/BT%20Life%20Framework%202.0%20Dec26.png" target="_blank" rel="noopener">Life Framework 2.0</a></h3>
+<div class="actions"><a class="open" href="Infographics/BT%20Life%20Framework%202.0%20Dec26.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/BT%20Life%20Framework%202.0%20Dec26.png" target="_blank" rel="noopener" aria-label="View Life Framework 2.0 on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/BT%20Life%20Framework%202.0%20Dec26.png" download aria-label="Download Life Framework 2.0"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#e4dcfa" title="Infographics/BT Multi-Year AI Journey Dec26.png">
+<a class="thumb wide" href="Infographics/BT%20Multi-Year%20AI%20Journey%20Dec26.png" aria-label="Open My Multi-Year AI Journey" data-poster><img src="Infographics/BT%20Multi-Year%20AI%20Journey%20Dec26.png" alt="My Multi-Year AI Journey" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 2.4 MB</div>
+<h3><a href="Infographics/BT%20Multi-Year%20AI%20Journey%20Dec26.png" target="_blank" rel="noopener">My Multi-Year AI Journey</a></h3>
+<div class="actions"><a class="open" href="Infographics/BT%20Multi-Year%20AI%20Journey%20Dec26.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/BT%20Multi-Year%20AI%20Journey%20Dec26.png" target="_blank" rel="noopener" aria-label="View My Multi-Year AI Journey on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/BT%20Multi-Year%20AI%20Journey%20Dec26.png" download aria-label="Download My Multi-Year AI Journey"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#ffedb5" title="Infographics/Domino Effect Dec26.png">
+<a class="thumb" href="Infographics/Domino%20Effect%20Dec26.png" aria-label="Open The Domino Effect" data-poster><img src="Infographics/Domino%20Effect%20Dec26.png" alt="The Domino Effect" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 2.4 MB</div>
+<h3><a href="Infographics/Domino%20Effect%20Dec26.png" target="_blank" rel="noopener">The Domino Effect</a></h3>
+<div class="actions"><a class="open" href="Infographics/Domino%20Effect%20Dec26.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Domino%20Effect%20Dec26.png" target="_blank" rel="noopener" aria-label="View The Domino Effect on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Domino%20Effect%20Dec26.png" download aria-label="Download The Domino Effect"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#fbd5da" title="Infographics/Hidden Leverage Dec26.png">
+<a class="thumb" href="Infographics/Hidden%20Leverage%20Dec26.png" aria-label="Open Hidden Leverage" data-poster><img src="Infographics/Hidden%20Leverage%20Dec26.png" alt="Hidden Leverage" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 2.5 MB</div>
+<h3><a href="Infographics/Hidden%20Leverage%20Dec26.png" target="_blank" rel="noopener">Hidden Leverage</a></h3>
+<div class="actions"><a class="open" href="Infographics/Hidden%20Leverage%20Dec26.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Hidden%20Leverage%20Dec26.png" target="_blank" rel="noopener" aria-label="View Hidden Leverage on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Hidden%20Leverage%20Dec26.png" download aria-label="Download Hidden Leverage"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#cceafa" title="Infographics/Local-ai-formats.PNG">
+<a class="thumb" href="Infographics/Local-ai-formats.PNG" aria-label="Open Local AI Formats" data-poster><img src="Infographics/Local-ai-formats.PNG" alt="Local AI Formats" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 2.3 MB</div>
+<h3><a href="Infographics/Local-ai-formats.PNG" target="_blank" rel="noopener">Local AI Formats</a></h3>
+<div class="actions"><a class="open" href="Infographics/Local-ai-formats.PNG" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Local-ai-formats.PNG" target="_blank" rel="noopener" aria-label="View Local AI Formats on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Local-ai-formats.PNG" download aria-label="Download Local AI Formats"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#d2f1db" title="Infographics/Medicare 2026.png">
+<a class="thumb" href="Infographics/Medicare%202026.png" aria-label="Open Medicare 2026" data-poster><img src="Infographics/Medicare%202026.png" alt="Medicare 2026" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 2.1 MB</div>
+<h3><a href="Infographics/Medicare%202026.png" target="_blank" rel="noopener">Medicare 2026</a></h3>
+<div class="actions"><a class="open" href="Infographics/Medicare%202026.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Medicare%202026.png" target="_blank" rel="noopener" aria-label="View Medicare 2026 on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Medicare%202026.png" download aria-label="Download Medicare 2026"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#ffdfc4" title="Infographics/Researched AI Tools Dec26.png">
+<a class="thumb" href="Infographics/Researched%20AI%20Tools%20Dec26.png" aria-label="Open Researched AI Tools" data-poster><img src="Infographics/Researched%20AI%20Tools%20Dec26.png" alt="Researched AI Tools" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 2.7 MB</div>
+<h3><a href="Infographics/Researched%20AI%20Tools%20Dec26.png" target="_blank" rel="noopener">Researched AI Tools</a></h3>
+<div class="actions"><a class="open" href="Infographics/Researched%20AI%20Tools%20Dec26.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Researched%20AI%20Tools%20Dec26.png" target="_blank" rel="noopener" aria-label="View Researched AI Tools on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Researched%20AI%20Tools%20Dec26.png" download aria-label="Download Researched AI Tools"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#e4dcfa" title="Infographics/Text Based AI.png">
+<a class="thumb" href="Infographics/Text%20Based%20AI.png" aria-label="Open Text-Based AI" data-poster><img src="Infographics/Text%20Based%20AI.png" alt="Text-Based AI" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 2.9 MB</div>
+<h3><a href="Infographics/Text%20Based%20AI.png" target="_blank" rel="noopener">Text-Based AI</a></h3>
+<div class="actions"><a class="open" href="Infographics/Text%20Based%20AI.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Text%20Based%20AI.png" target="_blank" rel="noopener" aria-label="View Text-Based AI on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Text%20Based%20AI.png" download aria-label="Download Text-Based AI"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#ffedb5" title="Infographics/Text_Based_AI_Assistants_Infographic_Long.png">
+<a class="thumb" href="Infographics/Text_Based_AI_Assistants_Infographic_Long.png" aria-label="Open Text-Based AI Assistants · Long Format" data-poster><img src="Infographics/Text_Based_AI_Assistants_Infographic_Long.png" alt="Text-Based AI Assistants · Long Format" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 9.4 MB</div>
+<h3><a href="Infographics/Text_Based_AI_Assistants_Infographic_Long.png" target="_blank" rel="noopener">Text-Based AI Assistants · Long Format</a></h3>
+<div class="actions"><a class="open" href="Infographics/Text_Based_AI_Assistants_Infographic_Long.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Text_Based_AI_Assistants_Infographic_Long.png" target="_blank" rel="noopener" aria-label="View Text-Based AI Assistants · Long Format on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Text_Based_AI_Assistants_Infographic_Long.png" download aria-label="Download Text-Based AI Assistants · Long Format"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#fbd5da" title="Infographics/Three Trillion Hidden Debt Dec26.png">
+<a class="thumb" href="Infographics/Three%20Trillion%20Hidden%20Debt%20Dec26.png" aria-label="Open Three Trillion in Hidden Debt" data-poster><img src="Infographics/Three%20Trillion%20Hidden%20Debt%20Dec26.png" alt="Three Trillion in Hidden Debt" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 2.4 MB</div>
+<h3><a href="Infographics/Three%20Trillion%20Hidden%20Debt%20Dec26.png" target="_blank" rel="noopener">Three Trillion in Hidden Debt</a></h3>
+<div class="actions"><a class="open" href="Infographics/Three%20Trillion%20Hidden%20Debt%20Dec26.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Infographics/Three%20Trillion%20Hidden%20Debt%20Dec26.png" target="_blank" rel="noopener" aria-label="View Three Trillion in Hidden Debt on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Infographics/Three%20Trillion%20Hidden%20Debt%20Dec26.png" download aria-label="Download Three Trillion in Hidden Debt"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+</div></section>
+<section id="opticalcircuitswitching">
+<div class="topline"><h2><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/OpticalCircuitSwitching" title="Open folder on GitHub">Optical Switching &amp; Ironwood</a><span class="count">9</span></h2>
+
+</div>
+<div class="grid">
+<article class="card" data-kind="image" style="--tint:#cceafa" title="OpticalCircuitSwitching/011226-Apollo-Lightwave-Fabric.png">
+<a class="thumb wide" href="OpticalCircuitSwitching/011226-Apollo-Lightwave-Fabric.png" aria-label="Open Apollo Lightwave Fabric" data-poster><img src="OpticalCircuitSwitching/011226-Apollo-Lightwave-Fabric.png" alt="Apollo Lightwave Fabric" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 6.2 MB</div>
+<h3><a href="OpticalCircuitSwitching/011226-Apollo-Lightwave-Fabric.png" target="_blank" rel="noopener">Apollo Lightwave Fabric</a></h3>
+<div class="actions"><a class="open" href="OpticalCircuitSwitching/011226-Apollo-Lightwave-Fabric.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/011226-Apollo-Lightwave-Fabric.png" target="_blank" rel="noopener" aria-label="View Apollo Lightwave Fabric on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="OpticalCircuitSwitching/011226-Apollo-Lightwave-Fabric.png" download aria-label="Download Apollo Lightwave Fabric"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="pdf" style="--tint:#d2f1db" title="OpticalCircuitSwitching/012226 Apollo_Optical_Backbone.pdf">
+<a class="thumb wide" href="OpticalCircuitSwitching/012226%20Apollo_Optical_Backbone.pdf" aria-label="Open Apollo Optical Backbone" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-pdf"/></svg><span>PDF</span></span></a>
+<div class="info"><div class="meta"><span class="type">PDF</span> · 14.8 MB</div>
+<h3><a href="OpticalCircuitSwitching/012226%20Apollo_Optical_Backbone.pdf" target="_blank" rel="noopener">Apollo Optical Backbone</a></h3>
+<div class="actions"><a class="open" href="OpticalCircuitSwitching/012226%20Apollo_Optical_Backbone.pdf" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/012226%20Apollo_Optical_Backbone.pdf" target="_blank" rel="noopener" aria-label="View Apollo Optical Backbone on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="OpticalCircuitSwitching/012226%20Apollo_Optical_Backbone.pdf" download aria-label="Download Apollo Optical Backbone"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="pdf" style="--tint:#ffdfc4" title="OpticalCircuitSwitching/012226 Apollo_Photons_at_Scale.pdf">
+<a class="thumb wide" href="OpticalCircuitSwitching/012226%20Apollo_Photons_at_Scale.pdf" aria-label="Open Apollo — Photons at Scale" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-pdf"/></svg><span>PDF</span></span></a>
+<div class="info"><div class="meta"><span class="type">PDF</span> · 12.8 MB</div>
+<h3><a href="OpticalCircuitSwitching/012226%20Apollo_Photons_at_Scale.pdf" target="_blank" rel="noopener">Apollo — Photons at Scale</a></h3>
+<div class="actions"><a class="open" href="OpticalCircuitSwitching/012226%20Apollo_Photons_at_Scale.pdf" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/012226%20Apollo_Photons_at_Scale.pdf" target="_blank" rel="noopener" aria-label="View Apollo — Photons at Scale on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="OpticalCircuitSwitching/012226%20Apollo_Photons_at_Scale.pdf" download aria-label="Download Apollo — Photons at Scale"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="pdf" style="--tint:#e4dcfa" title="OpticalCircuitSwitching/012226 ApolloOCS.pdf">
+<a class="thumb wide" href="OpticalCircuitSwitching/012226%20ApolloOCS.pdf" aria-label="Open Apollo OCS" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-pdf"/></svg><span>PDF</span></span></a>
+<div class="info"><div class="meta"><span class="type">PDF</span> · 1.9 MB</div>
+<h3><a href="OpticalCircuitSwitching/012226%20ApolloOCS.pdf" target="_blank" rel="noopener">Apollo OCS</a></h3>
+<div class="actions"><a class="open" href="OpticalCircuitSwitching/012226%20ApolloOCS.pdf" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/012226%20ApolloOCS.pdf" target="_blank" rel="noopener" aria-label="View Apollo OCS on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="OpticalCircuitSwitching/012226%20ApolloOCS.pdf" download aria-label="Download Apollo OCS"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#ffedb5" title="OpticalCircuitSwitching/012226 OpticalSwitchingRevolution.png">
+<a class="thumb wide" href="OpticalCircuitSwitching/012226%20OpticalSwitchingRevolution.png" aria-label="Open The Optical Switching Revolution" data-poster><img src="OpticalCircuitSwitching/012226%20OpticalSwitchingRevolution.png" alt="The Optical Switching Revolution" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 6.3 MB</div>
+<h3><a href="OpticalCircuitSwitching/012226%20OpticalSwitchingRevolution.png" target="_blank" rel="noopener">The Optical Switching Revolution</a></h3>
+<div class="actions"><a class="open" href="OpticalCircuitSwitching/012226%20OpticalSwitchingRevolution.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/012226%20OpticalSwitchingRevolution.png" target="_blank" rel="noopener" aria-label="View The Optical Switching Revolution on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="OpticalCircuitSwitching/012226%20OpticalSwitchingRevolution.png" download aria-label="Download The Optical Switching Revolution"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="media" style="--tint:#fbd5da" title="OpticalCircuitSwitching/020926 Google_Ironwood.mp4">
+<video class="thumb" controls preload="none" aria-label="Google Ironwood" data-poster-src="OpticalCircuitSwitching/020926%20Ironwood-TPU-v7.png" src="OpticalCircuitSwitching/020926%20Google_Ironwood.mp4"></video>
+<div class="info"><div class="meta"><span class="type">MP4</span> · 35.4 MB</div>
+<h3><a href="OpticalCircuitSwitching/020926%20Google_Ironwood.mp4" target="_blank" rel="noopener">Google Ironwood</a></h3>
+<div class="actions"><a class="open" href="OpticalCircuitSwitching/020926%20Google_Ironwood.mp4" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/020926%20Google_Ironwood.mp4" target="_blank" rel="noopener" aria-label="View Google Ironwood on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="OpticalCircuitSwitching/020926%20Google_Ironwood.mp4" download aria-label="Download Google Ironwood"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="media" style="--tint:#cceafa" title="OpticalCircuitSwitching/020926 Google_Ironwood_Connects_Chips_Using_Mirrors.m4a">
+<div class="thumb sound"><span class="stamp"><svg aria-hidden="true"><use href="#i-media"/></svg><span>M4A</span></span><audio controls preload="none" aria-label="How Google Ironwood Connects Chips Using Mirrors" src="OpticalCircuitSwitching/020926%20Google_Ironwood_Connects_Chips_Using_Mirrors.m4a"></audio></div>
+<div class="info"><div class="meta"><span class="type">M4A</span> · 32.0 MB</div>
+<h3><a href="OpticalCircuitSwitching/020926%20Google_Ironwood_Connects_Chips_Using_Mirrors.m4a" target="_blank" rel="noopener">How Google Ironwood Connects Chips Using Mirrors</a></h3>
+<div class="actions"><a class="open" href="OpticalCircuitSwitching/020926%20Google_Ironwood_Connects_Chips_Using_Mirrors.m4a" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/020926%20Google_Ironwood_Connects_Chips_Using_Mirrors.m4a" target="_blank" rel="noopener" aria-label="View How Google Ironwood Connects Chips Using Mirrors on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="OpticalCircuitSwitching/020926%20Google_Ironwood_Connects_Chips_Using_Mirrors.m4a" download aria-label="Download How Google Ironwood Connects Chips Using Mirrors"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#d2f1db" title="OpticalCircuitSwitching/020926 Ironwood-TPU-v7.png">
+<a class="thumb wide" href="OpticalCircuitSwitching/020926%20Ironwood-TPU-v7.png" aria-label="Open Ironwood TPU v7" data-poster><img src="OpticalCircuitSwitching/020926%20Ironwood-TPU-v7.png" alt="Ironwood TPU v7" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 6.3 MB</div>
+<h3><a href="OpticalCircuitSwitching/020926%20Ironwood-TPU-v7.png" target="_blank" rel="noopener">Ironwood TPU v7</a></h3>
+<div class="actions"><a class="open" href="OpticalCircuitSwitching/020926%20Ironwood-TPU-v7.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/020926%20Ironwood-TPU-v7.png" target="_blank" rel="noopener" aria-label="View Ironwood TPU v7 on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="OpticalCircuitSwitching/020926%20Ironwood-TPU-v7.png" download aria-label="Download Ironwood TPU v7"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="pdf" style="--tint:#ffdfc4" title="OpticalCircuitSwitching/020926 Ironwood_Engineering_the_Age_of_Inference.pdf">
+<a class="thumb wide" href="OpticalCircuitSwitching/020926%20Ironwood_Engineering_the_Age_of_Inference.pdf" aria-label="Open Ironwood — Engineering the Age of Inference" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-pdf"/></svg><span>PDF</span></span></a>
+<div class="info"><div class="meta"><span class="type">PDF</span> · 13.5 MB</div>
+<h3><a href="OpticalCircuitSwitching/020926%20Ironwood_Engineering_the_Age_of_Inference.pdf" target="_blank" rel="noopener">Ironwood — Engineering the Age of Inference</a></h3>
+<div class="actions"><a class="open" href="OpticalCircuitSwitching/020926%20Ironwood_Engineering_the_Age_of_Inference.pdf" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/020926%20Ironwood_Engineering_the_Age_of_Inference.pdf" target="_blank" rel="noopener" aria-label="View Ironwood — Engineering the Age of Inference on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="OpticalCircuitSwitching/020926%20Ironwood_Engineering_the_Age_of_Inference.pdf" download aria-label="Download Ironwood — Engineering the Age of Inference"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+</div></section>
+<section id="cpo-and-fibershuffle">
+<div class="topline"><h2><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/CPO-and-FiberShuffle" title="Open folder on GitHub">CPO &amp; Fiber Shuffle</a><span class="count">3</span></h2>
+
+</div>
+<div class="grid">
+<article class="card" data-kind="image" style="--tint:#cceafa" title="CPO-and-FiberShuffle/012226 CPO and FiberShuffle.png">
+<a class="thumb wide" href="CPO-and-FiberShuffle/012226%20CPO%20and%20FiberShuffle.png" aria-label="Open CPO &amp; Fiber Shuffle" data-poster><img src="CPO-and-FiberShuffle/012226%20CPO%20and%20FiberShuffle.png" alt="CPO &amp; Fiber Shuffle" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 6.5 MB</div>
+<h3><a href="CPO-and-FiberShuffle/012226%20CPO%20and%20FiberShuffle.png" target="_blank" rel="noopener">CPO &amp; Fiber Shuffle</a></h3>
+<div class="actions"><a class="open" href="CPO-and-FiberShuffle/012226%20CPO%20and%20FiberShuffle.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/CPO-and-FiberShuffle/012226%20CPO%20and%20FiberShuffle.png" target="_blank" rel="noopener" aria-label="View CPO &amp; Fiber Shuffle on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="CPO-and-FiberShuffle/012226%20CPO%20and%20FiberShuffle.png" download aria-label="Download CPO &amp; Fiber Shuffle"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#d2f1db" title="CPO-and-FiberShuffle/012226 FiberShuffle.png">
+<a class="thumb wide" href="CPO-and-FiberShuffle/012226%20FiberShuffle.png" aria-label="Open Fiber Shuffle" data-poster><img src="CPO-and-FiberShuffle/012226%20FiberShuffle.png" alt="Fiber Shuffle" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 6.6 MB</div>
+<h3><a href="CPO-and-FiberShuffle/012226%20FiberShuffle.png" target="_blank" rel="noopener">Fiber Shuffle</a></h3>
+<div class="actions"><a class="open" href="CPO-and-FiberShuffle/012226%20FiberShuffle.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/CPO-and-FiberShuffle/012226%20FiberShuffle.png" target="_blank" rel="noopener" aria-label="View Fiber Shuffle on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="CPO-and-FiberShuffle/012226%20FiberShuffle.png" download aria-label="Download Fiber Shuffle"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="pdf" style="--tint:#ffdfc4" title="CPO-and-FiberShuffle/012226 Precision_Routing_AI_Scale.pdf">
+<a class="thumb wide" href="CPO-and-FiberShuffle/012226%20Precision_Routing_AI_Scale.pdf" aria-label="Open Precision Routing at AI Scale" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-pdf"/></svg><span>PDF</span></span></a>
+<div class="info"><div class="meta"><span class="type">PDF</span> · 9.6 MB</div>
+<h3><a href="CPO-and-FiberShuffle/012226%20Precision_Routing_AI_Scale.pdf" target="_blank" rel="noopener">Precision Routing at AI Scale</a></h3>
+<div class="actions"><a class="open" href="CPO-and-FiberShuffle/012226%20Precision_Routing_AI_Scale.pdf" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/CPO-and-FiberShuffle/012226%20Precision_Routing_AI_Scale.pdf" target="_blank" rel="noopener" aria-label="View Precision Routing at AI Scale on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="CPO-and-FiberShuffle/012226%20Precision_Routing_AI_Scale.pdf" download aria-label="Download Precision Routing at AI Scale"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+</div></section>
+<section id="data-center-in-space">
+<div class="topline"><h2><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/Data-Center-in-Space" title="Open folder on GitHub">Data Center in Space</a><span class="count">2</span></h2>
+
+</div>
+<div class="grid">
+<article class="card" data-kind="pdf" style="--tint:#cceafa" title="Data-Center-in-Space/020926 Orbital_Compute_AI_s_Next_Frontier.pdf">
+<a class="thumb wide" href="Data-Center-in-Space/020926%20Orbital_Compute_AI_s_Next_Frontier.pdf" aria-label="Open Orbital Compute — AI’s Next Frontier" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-pdf"/></svg><span>PDF</span></span></a>
+<div class="info"><div class="meta"><span class="type">PDF</span> · 11.3 MB</div>
+<h3><a href="Data-Center-in-Space/020926%20Orbital_Compute_AI_s_Next_Frontier.pdf" target="_blank" rel="noopener">Orbital Compute — AI’s Next Frontier</a></h3>
+<div class="actions"><a class="open" href="Data-Center-in-Space/020926%20Orbital_Compute_AI_s_Next_Frontier.pdf" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Data-Center-in-Space/020926%20Orbital_Compute_AI_s_Next_Frontier.pdf" target="_blank" rel="noopener" aria-label="View Orbital Compute — AI’s Next Frontier on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Data-Center-in-Space/020926%20Orbital_Compute_AI_s_Next_Frontier.pdf" download aria-label="Download Orbital Compute — AI’s Next Frontier"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#d2f1db" title="Data-Center-in-Space/020926 Scaling AI Beyond the Atmosphere.png">
+<a class="thumb wide" href="Data-Center-in-Space/020926%20Scaling%20AI%20Beyond%20the%20Atmosphere.png" aria-label="Open Scaling AI Beyond the Atmosphere" data-poster><img src="Data-Center-in-Space/020926%20Scaling%20AI%20Beyond%20the%20Atmosphere.png" alt="Scaling AI Beyond the Atmosphere" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 6.3 MB</div>
+<h3><a href="Data-Center-in-Space/020926%20Scaling%20AI%20Beyond%20the%20Atmosphere.png" target="_blank" rel="noopener">Scaling AI Beyond the Atmosphere</a></h3>
+<div class="actions"><a class="open" href="Data-Center-in-Space/020926%20Scaling%20AI%20Beyond%20the%20Atmosphere.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Data-Center-in-Space/020926%20Scaling%20AI%20Beyond%20the%20Atmosphere.png" target="_blank" rel="noopener" aria-label="View Scaling AI Beyond the Atmosphere on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Data-Center-in-Space/020926%20Scaling%20AI%20Beyond%20the%20Atmosphere.png" download aria-label="Download Scaling AI Beyond the Atmosphere"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+</div></section>
+<section id="touch-current">
+<div class="topline"><h2><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/Touch_Current" title="Open folder on GitHub">Touch Current &amp; Electrical Shock</a><span class="count">4</span></h2>
+
+</div>
+<div class="grid">
+<article class="card" data-kind="notes" style="--tint:#cceafa" title="Touch_Current/012226 ComparativeAnalysisHBM.md">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Touch_Current/012226%20ComparativeAnalysisHBM.md" aria-label="Open Comparative Analysis of HBM" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>Markdown</span></span></a>
+<div class="info"><div class="meta"><span class="type">Markdown</span> · 16.9 KB</div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Touch_Current/012226%20ComparativeAnalysisHBM.md" target="_blank" rel="noopener">Comparative Analysis of HBM</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Touch_Current/012226%20ComparativeAnalysisHBM.md" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Touch_Current/012226%20ComparativeAnalysisHBM.md" download aria-label="Download Comparative Analysis of HBM"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="pdf" style="--tint:#d2f1db" title="Touch_Current/012226 Electrical_Safety_From_Biology_To_Simulation.pdf">
+<a class="thumb wide" href="Touch_Current/012226%20Electrical_Safety_From_Biology_To_Simulation.pdf" aria-label="Open Electrical Safety — From Biology to Simulation" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-pdf"/></svg><span>PDF</span></span></a>
+<div class="info"><div class="meta"><span class="type">PDF</span> · 15.0 MB</div>
+<h3><a href="Touch_Current/012226%20Electrical_Safety_From_Biology_To_Simulation.pdf" target="_blank" rel="noopener">Electrical Safety — From Biology to Simulation</a></h3>
+<div class="actions"><a class="open" href="Touch_Current/012226%20Electrical_Safety_From_Biology_To_Simulation.pdf" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Touch_Current/012226%20Electrical_Safety_From_Biology_To_Simulation.pdf" target="_blank" rel="noopener" aria-label="View Electrical Safety — From Biology to Simulation on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Touch_Current/012226%20Electrical_Safety_From_Biology_To_Simulation.pdf" download aria-label="Download Electrical Safety — From Biology to Simulation"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#ffdfc4" title="Touch_Current/012226 ElectricalShockSafety.png">
+<a class="thumb wide" href="Touch_Current/012226%20ElectricalShockSafety.png" aria-label="Open Electrical Shock Safety" data-poster><img src="Touch_Current/012226%20ElectricalShockSafety.png" alt="Electrical Shock Safety" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 6.0 MB</div>
+<h3><a href="Touch_Current/012226%20ElectricalShockSafety.png" target="_blank" rel="noopener">Electrical Shock Safety</a></h3>
+<div class="actions"><a class="open" href="Touch_Current/012226%20ElectricalShockSafety.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Touch_Current/012226%20ElectricalShockSafety.png" target="_blank" rel="noopener" aria-label="View Electrical Shock Safety on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Touch_Current/012226%20ElectricalShockSafety.png" download aria-label="Download Electrical Shock Safety"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="media" style="--tint:#e4dcfa" title="Touch_Current/ElectricalSafety-Biology-Simulation.mp4">
+<video class="thumb" controls preload="none" aria-label="Electrical Safety — Biology &amp; Simulation" data-poster-src="Touch_Current/012226%20ElectricalShockSafety.png" src="Touch_Current/ElectricalSafety-Biology-Simulation.mp4"></video>
+<div class="info"><div class="meta"><span class="type">MP4</span> · 10.5 MB</div>
+<h3><a href="Touch_Current/ElectricalSafety-Biology-Simulation.mp4" target="_blank" rel="noopener">Electrical Safety — Biology &amp; Simulation</a></h3>
+<div class="actions"><a class="open" href="Touch_Current/ElectricalSafety-Biology-Simulation.mp4" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Touch_Current/ElectricalSafety-Biology-Simulation.mp4" target="_blank" rel="noopener" aria-label="View Electrical Safety — Biology &amp; Simulation on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Touch_Current/ElectricalSafety-Biology-Simulation.mp4" download aria-label="Download Electrical Safety — Biology &amp; Simulation"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+</div></section>
+<section id="overcurrent-protection">
+<div class="topline"><h2><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/Overcurrent-Protection" title="Open folder on GitHub">PCB Overcurrent Protection</a><span class="count">3</span></h2>
+
+</div>
+<div class="grid">
+<article class="card" data-kind="pdf" style="--tint:#cceafa" title="Overcurrent-Protection/012226 PCB_Overcurrent_Protection_Design.pdf">
+<a class="thumb wide" href="Overcurrent-Protection/012226%20PCB_Overcurrent_Protection_Design.pdf" aria-label="Open PCB Overcurrent Protection Design" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-pdf"/></svg><span>PDF</span></span></a>
+<div class="info"><div class="meta"><span class="type">PDF</span> · 16.2 MB</div>
+<h3><a href="Overcurrent-Protection/012226%20PCB_Overcurrent_Protection_Design.pdf" target="_blank" rel="noopener">PCB Overcurrent Protection Design</a></h3>
+<div class="actions"><a class="open" href="Overcurrent-Protection/012226%20PCB_Overcurrent_Protection_Design.pdf" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Overcurrent-Protection/012226%20PCB_Overcurrent_Protection_Design.pdf" target="_blank" rel="noopener" aria-label="View PCB Overcurrent Protection Design on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Overcurrent-Protection/012226%20PCB_Overcurrent_Protection_Design.pdf" download aria-label="Download PCB Overcurrent Protection Design"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="image" style="--tint:#d2f1db" title="Overcurrent-Protection/012226 PreventOvercurrentCatastropicFailure.png">
+<a class="thumb wide" href="Overcurrent-Protection/012226%20PreventOvercurrentCatastropicFailure.png" aria-label="Open Preventing Catastrophic Failure" data-poster><img src="Overcurrent-Protection/012226%20PreventOvercurrentCatastropicFailure.png" alt="Preventing Catastrophic Failure" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 6.7 MB</div>
+<h3><a href="Overcurrent-Protection/012226%20PreventOvercurrentCatastropicFailure.png" target="_blank" rel="noopener">Preventing Catastrophic Failure</a></h3>
+<div class="actions"><a class="open" href="Overcurrent-Protection/012226%20PreventOvercurrentCatastropicFailure.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Overcurrent-Protection/012226%20PreventOvercurrentCatastropicFailure.png" target="_blank" rel="noopener" aria-label="View Preventing Catastrophic Failure on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Overcurrent-Protection/012226%20PreventOvercurrentCatastropicFailure.png" download aria-label="Download Preventing Catastrophic Failure"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="notes" style="--tint:#ffdfc4" title="Overcurrent-Protection/OCP-on-PCB.md">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Overcurrent-Protection/OCP-on-PCB.md" aria-label="Open Overcurrent Protection on PCBs" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>Markdown</span></span></a>
+<div class="info"><div class="meta"><span class="type">Markdown</span> · 11.4 KB</div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Overcurrent-Protection/OCP-on-PCB.md" target="_blank" rel="noopener">Overcurrent Protection on PCBs</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Overcurrent-Protection/OCP-on-PCB.md" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Overcurrent-Protection/OCP-on-PCB.md" download aria-label="Download Overcurrent Protection on PCBs"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+</div></section>
+<section id="corrosion">
+<div class="topline"><h2><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/Corrosion" title="Open folder on GitHub">Corrosion &amp; Mixed Flowing Gas</a><span class="count">3</span></h2>
+
+</div>
+<div class="grid">
+<article class="card" data-kind="notes" style="--tint:#cceafa" title="Corrosion/Phased-Corrosion-Test-Methodology.md">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Corrosion/Phased-Corrosion-Test-Methodology.md" aria-label="Open Phased Corrosion Test Methodology" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>Markdown</span></span></a>
+<div class="info"><div class="meta"><span class="type">Markdown</span> · 16.7 KB</div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Corrosion/Phased-Corrosion-Test-Methodology.md" target="_blank" rel="noopener">Phased Corrosion Test Methodology</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Corrosion/Phased-Corrosion-Test-Methodology.md" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Corrosion/Phased-Corrosion-Test-Methodology.md" download aria-label="Download Phased Corrosion Test Methodology"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="pdf" style="--tint:#d2f1db" title="Corrosion/The_development_and_performance_characteristics_of_mixed_flowing_gas_test_environment.pdf">
+<a class="thumb wide" href="Corrosion/The_development_and_performance_characteristics_of_mixed_flowing_gas_test_environment.pdf" aria-label="Open Development and Performance Characteristics of a Mixed Flowing Gas Test Environment" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-pdf"/></svg><span>PDF</span></span></a>
+<div class="info"><div class="meta"><span class="type">PDF</span> · 1.5 MB</div>
+<h3><a href="Corrosion/The_development_and_performance_characteristics_of_mixed_flowing_gas_test_environment.pdf" target="_blank" rel="noopener">Development and Performance Characteristics of a Mixed Flowing Gas Test Environment</a></h3>
+<div class="actions"><a class="open" href="Corrosion/The_development_and_performance_characteristics_of_mixed_flowing_gas_test_environment.pdf" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Corrosion/The_development_and_performance_characteristics_of_mixed_flowing_gas_test_environment.pdf" target="_blank" rel="noopener" aria-label="View Development and Performance Characteristics of a Mixed Flowing Gas Test Environment on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Corrosion/The_development_and_performance_characteristics_of_mixed_flowing_gas_test_environment.pdf" download aria-label="Download Development and Performance Characteristics of a Mixed Flowing Gas Test Environment"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="pdf" style="--tint:#ffdfc4" title="Corrosion/The_effect_of_test_environment_on_the_creep_of_base_metal_surface_films_over_precious_metal_inlays.pdf">
+<a class="thumb wide" href="Corrosion/The_effect_of_test_environment_on_the_creep_of_base_metal_surface_films_over_precious_metal_inlays.pdf" aria-label="Open How the Test Environment Affects Creep of Base Metal Surface Films over Precious Metal Inlays" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-pdf"/></svg><span>PDF</span></span></a>
+<div class="info"><div class="meta"><span class="type">PDF</span> · 699.9 KB</div>
+<h3><a href="Corrosion/The_effect_of_test_environment_on_the_creep_of_base_metal_surface_films_over_precious_metal_inlays.pdf" target="_blank" rel="noopener">How the Test Environment Affects Creep of Base Metal Surface Films over Precious Metal Inlays</a></h3>
+<div class="actions"><a class="open" href="Corrosion/The_effect_of_test_environment_on_the_creep_of_base_metal_surface_films_over_precious_metal_inlays.pdf" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Corrosion/The_effect_of_test_environment_on_the_creep_of_base_metal_surface_films_over_precious_metal_inlays.pdf" target="_blank" rel="noopener" aria-label="View How the Test Environment Affects Creep of Base Metal Surface Films over Precious Metal Inlays on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="Corrosion/The_effect_of_test_environment_on_the_creep_of_base_metal_surface_films_over_precious_metal_inlays.pdf" download aria-label="Download How the Test Environment Affects Creep of Base Metal Surface Films over Precious Metal Inlays"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+</div></section>
+<section id="notebooklm-process">
+<div class="topline"><h2><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/NotebookLM_Process" title="Open folder on GitHub">NotebookLM Process</a><span class="count">6</span></h2>
+
+</div>
+<div class="grid">
+<article class="card" data-kind="notes" style="--tint:#cceafa" title="NotebookLM_Process/012226 FutureTech">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/012226%20FutureTech" aria-label="Open FutureTech" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>Text</span></span></a>
+<div class="info"><div class="meta"><span class="type">Text</span> · 426 B</div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/012226%20FutureTech" target="_blank" rel="noopener">FutureTech</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/012226%20FutureTech" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/NotebookLM_Process/012226%20FutureTech" download aria-label="Download FutureTech"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="notes" style="--tint:#d2f1db" title="NotebookLM_Process/012326 LLM-Infographic">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/012326%20LLM-Infographic" aria-label="Open LLM Infographic" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>Text</span></span></a>
+<div class="info"><div class="meta"><span class="type">Text</span> · 2.0 KB</div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/012326%20LLM-Infographic" target="_blank" rel="noopener">LLM Infographic</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/012326%20LLM-Infographic" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/NotebookLM_Process/012326%20LLM-Infographic" download aria-label="Download LLM Infographic"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="notes" style="--tint:#ffdfc4" title="NotebookLM_Process/012326-Markdown-Cheat-Sheet.md">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/012326-Markdown-Cheat-Sheet.md" aria-label="Open Markdown Cheat Sheet" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>Markdown</span></span></a>
+<div class="info"><div class="meta"><span class="type">Markdown</span> · 2.7 KB</div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/012326-Markdown-Cheat-Sheet.md" target="_blank" rel="noopener">Markdown Cheat Sheet</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/012326-Markdown-Cheat-Sheet.md" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/NotebookLM_Process/012326-Markdown-Cheat-Sheet.md" download aria-label="Download Markdown Cheat Sheet"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="media" style="--tint:#e4dcfa" title="NotebookLM_Process/020326 NotebookLM-to-video/NotebookLM to Video.mp4">
+<video class="thumb" controls preload="none" aria-label="NotebookLM to Video" data-poster-src="NotebookLM_Prompt/020926%20NotebookLM-to-Video-Flow.png" src="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.mp4"></video>
+<div class="info"><div class="meta"><span class="type">MP4</span> · 2.0 MB</div>
+<h3><a href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.mp4" target="_blank" rel="noopener">NotebookLM to Video</a></h3>
+<div class="actions"><a class="open" href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.mp4" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.mp4" target="_blank" rel="noopener" aria-label="View NotebookLM to Video on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.mp4" download aria-label="Download NotebookLM to Video"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="pdf" style="--tint:#ffedb5" title="NotebookLM_Process/020326 NotebookLM-to-video/NotebookLM to Video.pdf">
+<a class="thumb wide" href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pdf" aria-label="Open NotebookLM to Video" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-pdf"/></svg><span>PDF</span></span></a>
+<div class="info"><div class="meta"><span class="type">PDF</span> · 119.8 KB</div>
+<h3><a href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pdf" target="_blank" rel="noopener">NotebookLM to Video</a></h3>
+<div class="actions"><a class="open" href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pdf" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pdf" target="_blank" rel="noopener" aria-label="View NotebookLM to Video on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pdf" download aria-label="Download NotebookLM to Video"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="media" style="--tint:#fbd5da" title="NotebookLM_Process/020326 NotebookLM-to-video/NotebookLM to Video.pptx">
+<a class="thumb wide" href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pptx" aria-label="Open NotebookLM to Video" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-media"/></svg><span>PPTX</span></span></a>
+<div class="info"><div class="meta"><span class="type">PPTX</span> · 205.8 KB</div>
+<h3><a href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pptx" target="_blank" rel="noopener">NotebookLM to Video</a></h3>
+<div class="actions"><a class="open" href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pptx" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pptx" target="_blank" rel="noopener" aria-label="View NotebookLM to Video on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="NotebookLM_Process/020326%20NotebookLM-to-video/NotebookLM%20to%20Video.pptx" download aria-label="Download NotebookLM to Video"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+</div></section>
+<section id="notebooklm-prompt">
+<div class="topline"><h2><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/tree/main/NotebookLM_Prompt" title="Open folder on GitHub">NotebookLM Prompts</a><span class="count">1</span></h2>
+
+</div>
+<div class="grid">
+<article class="card" data-kind="image" style="--tint:#cceafa" title="NotebookLM_Prompt/020926 NotebookLM-to-Video-Flow.png">
+<a class="thumb wide" href="NotebookLM_Prompt/020926%20NotebookLM-to-Video-Flow.png" aria-label="Open NotebookLM to Video Flow" data-poster><img src="NotebookLM_Prompt/020926%20NotebookLM-to-Video-Flow.png" alt="NotebookLM to Video Flow" loading="lazy" decoding="async"></a>
+<div class="info"><div class="meta"><span class="type">Infographic</span> · 1.4 MB</div>
+<h3><a href="NotebookLM_Prompt/020926%20NotebookLM-to-Video-Flow.png" target="_blank" rel="noopener">NotebookLM to Video Flow</a></h3>
+<div class="actions"><a class="open" href="NotebookLM_Prompt/020926%20NotebookLM-to-Video-Flow.png" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Prompt/020926%20NotebookLM-to-Video-Flow.png" target="_blank" rel="noopener" aria-label="View NotebookLM to Video Flow on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a><a href="NotebookLM_Prompt/020926%20NotebookLM-to-Video-Flow.png" download aria-label="Download NotebookLM to Video Flow"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+</div></section>
+<section id="root">
+<div class="topline"><h2><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports" title="Open folder on GitHub">Repository Files</a><span class="count">8</span></h2>
+
+</div>
+<div class="grid">
+<article class="card" data-kind="notes" style="--tint:#cceafa" title="index.html">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/index.html" aria-label="Open Library Homepage" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>HTML</span></span></a>
+<div class="info"><div class="meta"><span class="type">HTML</span></div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/index.html" target="_blank" rel="noopener">Library Homepage</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/index.html" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/index.html" download aria-label="Download Library Homepage"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="notes" style="--tint:#d2f1db" title="LICENSE">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/LICENSE" aria-label="Open License" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>Text</span></span></a>
+<div class="info"><div class="meta"><span class="type">Text</span></div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/LICENSE" target="_blank" rel="noopener">License</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/LICENSE" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/LICENSE" download aria-label="Download License"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="notes" style="--tint:#ffdfc4" title="README.md">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/README.md" aria-label="Open Repository README" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>Markdown</span></span></a>
+<div class="info"><div class="meta"><span class="type">Markdown</span></div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/README.md" target="_blank" rel="noopener">Repository README</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/README.md" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/README.md" download aria-label="Download Repository README"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="notes" style="--tint:#e4dcfa" title="OpticalCircuitSwitching/README.md">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/README.md" aria-label="Open Optical Switching README" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>Markdown</span></span></a>
+<div class="info"><div class="meta"><span class="type">Markdown</span>Empty file</div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/README.md" target="_blank" rel="noopener">Optical Switching README</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/OpticalCircuitSwitching/README.md" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/OpticalCircuitSwitching/README.md" download aria-label="Download Optical Switching README"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="notes" style="--tint:#ffedb5" title="CPO-and-FiberShuffle/README.md">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/CPO-and-FiberShuffle/README.md" aria-label="Open CPO &amp; Fiber Shuffle README" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>Markdown</span></span></a>
+<div class="info"><div class="meta"><span class="type">Markdown</span>Empty file</div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/CPO-and-FiberShuffle/README.md" target="_blank" rel="noopener">CPO &amp; Fiber Shuffle README</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/CPO-and-FiberShuffle/README.md" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/CPO-and-FiberShuffle/README.md" download aria-label="Download CPO &amp; Fiber Shuffle README"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="notes" style="--tint:#fbd5da" title="Data-Center-in-Space/README.md">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Data-Center-in-Space/README.md" aria-label="Open Data Center in Space README" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>Markdown</span></span></a>
+<div class="info"><div class="meta"><span class="type">Markdown</span>Empty file</div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Data-Center-in-Space/README.md" target="_blank" rel="noopener">Data Center in Space README</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Data-Center-in-Space/README.md" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Data-Center-in-Space/README.md" download aria-label="Download Data Center in Space README"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="notes" style="--tint:#cceafa" title="Corrosion/README.md">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Corrosion/README.md" aria-label="Open Corrosion README" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>Markdown</span></span></a>
+<div class="info"><div class="meta"><span class="type">Markdown</span>Empty file</div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Corrosion/README.md" target="_blank" rel="noopener">Corrosion README</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/Corrosion/README.md" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/Corrosion/README.md" download aria-label="Download Corrosion README"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+<article class="card" data-kind="notes" style="--tint:#d2f1db" title="NotebookLM_Process/README.md">
+<a class="thumb wide" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/README.md" aria-label="Open NotebookLM Process README" target="_blank" rel="noopener"><span class="stamp"><svg aria-hidden="true"><use href="#i-notes"/></svg><span>Markdown</span></span></a>
+<div class="info"><div class="meta"><span class="type">Markdown</span>Empty file</div>
+<h3><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/README.md" target="_blank" rel="noopener">NotebookLM Process README</a></h3>
+<div class="actions"><a class="open" href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/blob/main/NotebookLM_Process/README.md" target="_blank" rel="noopener">Open <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://raw.githubusercontent.com/btaira/notebookLM_Infographics-Slides-Reports/main/NotebookLM_Process/README.md" download aria-label="Download NotebookLM Process README"><svg aria-hidden="true"><use href="#i-save"/></svg></a></div></div>
+</article>
+</div></section>
+</div>
+<div id="empty" hidden><h2>No matching files</h2><button>Clear search and filters</button></div>
+<footer class="foot"><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports">View repository ↗</a><span>27 infographics · 11 PDFs · 5 media files · 14 notes and project files</span><a href="#top">Back to top ↑</a></footer>
+</main>
+<img id="peek" alt="" hidden>
+<dialog aria-label="Poster viewer">
+<div class="viewerbar"><strong id="name"></strong>
+<button aria-label="Previous poster"><svg aria-hidden="true"><use href="#i-prev"/></svg></button><button aria-label="Next poster"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+<button aria-label="Zoom in" id="zoom"><svg aria-hidden="true"><use href="#i-zoom"/></svg></button>
+<a aria-label="Open original" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"/></svg></a>
+<a aria-label="Download original" download><svg aria-hidden="true"><use href="#i-save"/></svg></a>
+<button aria-label="Close viewer"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<div id="stage"><img alt=""></div>
+</dialog>
+<script>
+const $ = s => document.querySelector(s)
+const all = s => [...document.querySelectorAll(s)]
+const theme = $('#theme'), root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)')
+theme.value = root.dataset.theme || 'light'
+function paint() {
+  root.dataset.theme = theme.value === 'auto' ? (dark.matches ? 'dark' : 'light') : theme.value
+  $('.nav .control use').setAttribute('href','#i-'+theme.value)
+}
+theme.onchange = () => {
+  paint()
+  try { localStorage.setItem('nb-theme',theme.value) } catch {}
+}
+dark.onchange = paint
+paint()
+
+if (typeof IntersectionObserver !== 'undefined') {
+const videoCovers = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) if (isIntersecting) {
+    target.poster = target.dataset.posterSrc
+    videoCovers.unobserve(target)
+  }
+})
+all('video').forEach(v => videoCovers.observe(v))
+}
+const q = $('#q'), topic = $('#topic'), views = $('.views'), catalog = $('#catalog')
+const sections = all('section'), cards = all('.card'), formats = all('.format')
+const normalize = s => s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+const terms = new Map(cards.map(c => [c,normalize([c.title,c.querySelector('h3').textContent,
+  c.querySelector('.type').textContent,c.closest('section').querySelector('h2 a').textContent].join(' '))]))
+let kind = 'all'
+function apply() {
+  const words = normalize(q.value).split(' ')
+  let count = 0, first
+  for (const sec of sections) {
+    let hits = 0
+    for (const c of sec.querySelectorAll('.card')) {
+      c.hidden = !!((topic.value && topic.value !== sec.id) ||
+        (kind !== 'all' && kind !== c.dataset.kind) || !words.every(w => terms.get(c).includes(w)))
+      if (!c.hidden) hits++
+      else c.querySelector('video,audio')?.pause()
+    }
+    sec.hidden = !hits
+    sec.classList.toggle('first',!!hits && !first)
+    if (hits && !first) first = sec
+    sec.querySelector('.count').textContent = hits
+    count += hits
+  }
+  $('.hint').hidden = !first || first.id !== 'infographics' || catalog.classList.contains('list')
+  if (first) first.querySelector('.topline').append(views)
+  $('#status').textContent = count + (count===1?' file':' files')
+  $('#empty').hidden = count > 0
+  formats.forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === kind))
+}
+formats.forEach(b => b.onclick = () => { kind = b.dataset.kind; apply() })
+q.oninput = topic.onchange = apply
+$('#empty button').onclick = () => { q.value = topic.value = ''; kind = 'all'; apply(); q.focus() }
+all('.views button').forEach((b,i) => b.onclick = () => {
+  catalog.classList.toggle('list', i === 1)
+  apply()
+  all('.views button').forEach(x => x.setAttribute('aria-pressed', b === x))
+})
+apply()
+
+// Keep the hover target stationary and fit the whole sheet within the viewport.
+const posters = all('[data-poster]'), peek = $('#peek'), viewer = $('dialog'), stage = $('#stage'), full = $('#stage img')
+let timer, current, visible
+function hidePeek() { clearTimeout(timer); peek.hidden = true }
+function preview(a) {
+  if (viewer.open || a.closest('article').hidden) return
+  const r = a.getBoundingClientRect(), fit = (x,max) => Math.max(12,Math.min(x,max-12))
+  const w = Math.min(innerWidth-24, Math.max(470,r.width*3))
+  const h = Math.min(innerHeight-24, Math.max(530,r.height*3))
+  Object.assign(peek.style,{width:w+'px',height:h+'px',
+    left:fit(r.left+(r.width-w)/2,innerWidth-w)+'px',
+    top:fit(r.top+(r.height-h)/2,innerHeight-h)+'px'})
+  peek.src = a.href
+  peek.hidden = false
+}
+for (const a of posters) {
+  let held = false
+  a.onpointerenter = e => {
+    if (e.pointerType === 'mouse') { hidePeek(); timer = setTimeout(()=>preview(a),320) }
+  }
+  a.onfocus = () => { if (!viewer.open && a.matches(':focus-visible')) { hidePeek(); timer = setTimeout(()=>preview(a),220) } }
+  a.onpointerdown = e => {
+    held = false
+    hidePeek()
+    if (e.pointerType === 'touch') timer = setTimeout(()=>{ held = true; preview(a) },450)
+  }
+  a.oncontextmenu = e => { if (held) e.preventDefault() }
+  a.onblur = a.onpointerleave = a.onpointerup = a.onpointercancel = hidePeek
+  a.onclick = e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    hidePeek()
+    if (held && e.detail) { held = false; return }
+    visible = posters.filter(p => !p.closest('article').hidden)
+    current = visible.indexOf(a)
+    show(0)
+    viewer.showModal()
+  }
+}
+viewer.onclose = hidePeek
+addEventListener('scroll',hidePeek,{passive:true})
+addEventListener('resize',hidePeek)
+function zoom(on) {
+  stage.classList.toggle('zoom',on)
+  stage.scrollTo(0,0)
+  $('#zoom use').setAttribute('href',on?'#i-minus':'#i-zoom')
+  $('#zoom').setAttribute('aria-label',on?'Fit poster':'Zoom in')
+}
+function show(step) {
+  current = (current + step + visible.length) % visible.length
+  const a = visible[current]
+  zoom(false)
+  $('#name').textContent = full.alt = a.querySelector('img').alt
+  full.src = a.href
+  all('.viewerbar a').forEach(link => link.href = a.href)
+}
+const [prev,next,magnify,closeButton] = all('.viewerbar button')
+prev.onclick = () => show(-1)
+next.onclick = () => show(1)
+magnify.onclick = full.onclick = () => zoom(!stage.classList.contains('zoom'))
+closeButton.onclick = () => viewer.close()
+document.addEventListener('keydown',e => {
+  if (e.key === 'Escape') hidePeek()
+  if (!viewer.open) return
+  if (e.key === 'ArrowLeft') show(-1)
+  if (e.key === 'ArrowRight') show(1)
+})
+</script>
+</body>
+</html>
