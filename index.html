@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NotebookLM Library — Infographics, Slides &amp; Reports</title>
 <meta name="description" content="Browse illustrated guides, slide decks, papers and videos on AI, optical networks, hardware safety and the NotebookLM workflow.">
-<script>
-try { document.documentElement.dataset.theme = localStorage.getItem('nb-theme') || 'light' } catch {}
-</script>
+<script>/* Saved theme, before first paint. The key is shared by every btaira.github.io page. */
+try { const t = localStorage.getItem('bt-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=DM+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--paper:#fffdf7;--surface:#fffefa;--ink:#101b45;--text:#475471;--rule:#d9d9ce;--blue:#135a99;--marker:#ffe34d;--dot:#2a5d9b18;--pad:clamp(18px,5vw,80px)}
-:root[data-theme=dark]{color-scheme:dark;--paper:#101a34;--surface:#172647;--ink:#fffdf7;--text:#cbd6ed;--rule:#384969;--blue:#8ddaff;--dot:#a4caff22}
+:root{color-scheme:light dark;--paper:#fffdf7;--surface:#fffefa;--ink:#101b45;--text:#475471;--rule:#d9d9ce;--blue:#135a99;--marker:#ffe34d;--dot:#2a5d9b18;--pad:clamp(18px,5vw,80px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#101a34;--surface:#172647;--ink:#fffdf7;--text:#cbd6ed;--rule:#384969;--blue:#8ddaff;--dot:#a4caff22}}
+:root[data-theme=dark]{--paper:#101a34;--surface:#172647;--ink:#fffdf7;--text:#cbd6ed;--rule:#384969;--blue:#8ddaff;--dot:#a4caff22}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif}
 [hidden]{display:none!important}
 button,input,select{font:inherit;color:inherit}
@@ -25,21 +25,16 @@ a:hover,button:hover{color:var(--blue)}
 :focus-visible{outline:3px solid #138de5;outline-offset:3px}
 svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .wrap{width:min(1260px,100% - 2 * var(--pad));margin-inline:auto}
-.top,.brand,.nav,.nav a,.control,.tabs,.topline,.views,.format,.actions,.actions a,.meta,.foot,.viewerbar,.tools,.browse{display:flex;align-items:center}
+.top,.brand,.control,.tabs,.topline,.views,.format,.actions,.actions a,.meta,.foot,.viewerbar,.tools,.browse{display:flex;align-items:center}
 .top,.topline,.viewerbar,.foot{justify-content:space-between}
 header{border-bottom:1px solid var(--rule)}
 .top{height:74px;gap:10px}
 .brand{gap:11px;font-weight:800;font-size:22px;letter-spacing:-1px}
 .brand svg{width:38px;height:43px;color:#101b45;transform:rotate(-7deg)}
-.nav,.nav a{gap:8px;font-size:14px;font-weight:700}
-.nav{gap:26px}
-.nav a svg{width:18px}
 .control{position:relative;gap:9px;font-weight:600;font-size:14px}
 .control select{appearance:none;background:transparent;border:0;width:100%;padding:0 28px 0 0;min-height:40px}
 .control option{background:var(--surface);color:var(--ink)}
 .control svg:last-child{position:absolute;right:5px;width:16px;pointer-events:none}
-.nav .control{padding-left:21px;border-left:1px solid var(--rule)}
-.nav select{min-height:28px}
 .hero{position:relative;display:grid;grid-template-columns:1.02fr 1fr;align-items:center;padding:clamp(32px,3.5vw,56px) 0;gap:12px}
 .hero:before{content:"";position:absolute;inset:0 calc(-1 * var(--pad));z-index:-1;background:radial-gradient(var(--dot) 1px,transparent 1.15px) 0 0/18px 18px;mask-image:linear-gradient(90deg,transparent 5%,#000 60%,#000 90%,transparent)}
 .hero img{width:100%;height:auto;display:block;transform:rotate(-2deg)}
@@ -47,6 +42,7 @@ h1,h2,h3,p{margin:0}
 h1{font-size:clamp(42px,5.18vw,74px);font-weight:900;letter-spacing:-.061em;line-height:1.03}
 mark{background:none;position:relative;color:inherit;white-space:nowrap}
 mark:before{content:'';position:absolute;z-index:-1;inset:58% -4% 5%;transform:rotate(-2deg);background:var(--marker);clip-path:polygon(1% 8%,74% 2%,100% 7%,98% 23%,100% 35%,98% 60%,99% 88%,57% 94%,0 99%,2% 73%,0 60%,2% 33%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) mark:before{inset:90% -2% 0}}
 [data-theme=dark] mark:before{inset:90% -2% 0}
 .hero p{color:var(--text);font-size:clamp(16px,1.38vw,19px);max-width:48ch;line-height:1.55;margin-top:21px;text-wrap:pretty}
 .browse{gap:16px;border-block:1px solid var(--rule);padding:15px 0;justify-content:space-between}
@@ -132,11 +128,10 @@ body:has(dialog[open]){overflow:hidden}
 .browse{flex-wrap:wrap;gap:10px}.tools{flex:1 0 100%;order:-1}.find{width:auto;flex:1}.tools select{width:176px}
 .grid{gap:18px}.info{padding:13px}.format{padding:8px 12px}.topline{margin-top:24px}
 }
-@media(max-width:990px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{gap:15px}.hero p{font-size:16px}.hero{grid-template-columns:1.15fr 1fr}.hero h1{font-size:5.45vw}}
+@media(max-width:990px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero p{font-size:16px}.hero{grid-template-columns:1.15fr 1fr}.hero h1{font-size:5.45vw}}
 @media(max-width:760px){
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.top{height:62px}.nav{gap:12px}.nav a{font-size:0;gap:0;min-width:28px;justify-content:center;height:40px}.nav a svg{width:21px}
-.nav .control{border:0;padding:0;gap:0}.nav .control select{position:absolute;inset:0;opacity:0;z-index:1;min-height:0}.nav .control{width:30px;height:40px;justify-content:center}.nav .control:focus-within{outline:2px solid var(--blue)}.nav .control svg:last-child{display:none}
+.top{height:62px}
 .brand{font-size:19px;gap:7px}.brand svg{width:31px}.tabs{gap:4px;width:100%}.format{font-size:13px;padding:8px;gap:5px}.format small{display:none}
 .hero{display:flex;flex-direction:column;text-align:center;gap:17px;padding:27px 0 19px}.hero h1{font-size:clamp(36px,10.2vw,58px)}.hero p{margin:13px auto 0;font-size:15px;max-width:41ch}.hero img{width:min(85%,390px)}
 .tools select{width:105px}.hint{display:none}.tools .control{padding:0 10px;gap:6px}.tools{gap:7px}
@@ -149,26 +144,63 @@ body:has(dialog[open]){overflow:hidden}
 h2{font-size:22px}.topline{gap:6px;margin:20px 0 14px}.count{font-size:12px;margin-left:5px;padding:3px 7px}.views button{width:31px}.views{flex:none}
 .card{border-radius:11px}.info{padding:10px}.thumb{aspect-ratio:.86}.thumb img{width:90%}.meta{font-size:10px;gap:5px;flex-wrap:wrap}.type{font-size:9px;letter-spacing:.02em}
 h3{font-size:15px;margin-bottom:10px}.actions{gap:0;padding-top:6px}.actions .open{font-size:13px;padding:0 3px}.actions .open svg{display:none}
-.nav{gap:5px}.tools select{width:93px}.tools .control svg:last-child{right:8px}.viewerbar strong{max-width:40vw}.foot{font-size:13px}
+.tools select{width:93px}.tools .control svg:last-child{right:8px}.viewerbar strong{max-width:40vw}.foot{font-size:13px}
 .card:has(video,.sound){grid-column:1/-1}video.thumb,.sound{aspect-ratio:16/9}
 }
-@media(max-width:370px){.grid{grid-template-columns:1fr}.format{font-size:10px}.brand{font-size:17px}.tools .control{padding:0 6px}.tools select{width:85px}.nav{gap:1px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.format{font-size:10px}.brand{font-size:17px}.tools .control{padding:0 6px}.tools select{width:85px}}
 @media(hover:none){.hint{display:none}}
 section:target{scroll-margin-top:24px}
 .thumb:focus-visible{outline:3px solid #138de5}
 @media(max-width:450px){.hero h1{font-size:10.3vw}.tools .control:not(.find) svg:first-child{display:none}.actions a{min-width:32px}.meta .type{font-size:9px}}
+
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light !important; }
+:root[data-theme="dark"] { color-scheme: dark !important; }
+
+/* Site controls: All sites, GitHub, theme. Same block on every btaira.github.io page. */
+.site-nav, .verbar { --bg: var(--surface); --text: var(--ink); --muted: #475471; --line: var(--rule); }
+.site-nav { display: flex; align-items: center; gap: 1.25rem; color: var(--text); font-weight: 600; font-size: .92rem; }
+.site-nav a, .site-theme { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 40px; color: inherit; text-decoration: none; white-space: nowrap; }
+.site-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.site-nav svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.site-theme { position: relative; padding-left: 1.25rem; border-left: 1px solid var(--line); }
+.site-theme select { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; min-height: 40px; padding: 0 1.35rem 0 0; cursor: pointer; }
+.site-theme option { background: var(--bg); color: var(--text); }
+.site-theme svg:last-child { position: absolute; right: 0; width: 14px; pointer-events: none; }
+@media (max-width: 760px) { /* icons only */
+  .site-nav { gap: 0; }
+  .site-nav a span, .site-theme svg:last-child { display: none; }
+  .site-nav a, .site-theme { width: 40px; padding: 0; border: 0; }
+  .site-nav svg { width: 21px; height: 21px; }
+  .site-theme select { position: absolute; inset: 0; width: 100%; padding: 0; font-size: 16px; opacity: 0; }
+  .site-theme:focus-within { outline: 2px solid currentColor; border-radius: 8px; }
+}
+
+/* Version box: version, snapshot, weak spots, next refresh. */
+.verbar {
+  display: flex; flex-wrap: wrap; gap: 2px; min-height: 2.6rem; overflow: hidden;
+  border: 2px solid var(--line); border-radius: 12px; background: var(--line); font-size: .88rem;
+}
+.verbar > span { padding: .45rem .9rem; background: var(--bg); }
+.verbar .vb-ver { background: var(--vb-tag, #E1D6FA); color: #101B45; font-weight: 700; letter-spacing: .03em; }
+.verbar .vb-date { font-weight: 700; }
+.verbar .vb-stale { background: var(--vb-warn, #FFE3A0); color: #101B45; font-weight: 600; }
+.verbar .vb-fresh { flex: 1 1 200px; color: var(--muted); }
+@media (max-width: 1000px) { .verbar > span { flex: 1 1 auto; } }
+.site-nav { --line: var(--rule); font-size: 14px; } .verbar { --line: var(--ink); --muted: light-dark(#475471, #cbd6ed); margin-top: 16px; }
 </style>
 </head>
 <body id="top">
 <svg style="display:none" aria-hidden="true"><symbol id="i-tiles" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2zM3 17l5-5 4 4 4-6 5 6M10 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 1 0 3 0"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M5 3h10l5 5v13H5zM14 3v6h6M9 13h7M9 17h5"/></symbol><symbol id="i-media" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z"/></symbol><symbol id="i-notes" viewBox="0 0 24 24"><path d="M12 4H4v16h16v-8M9 15l1-4L19 2l3 3-9 9zM16 5l3 3"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16l5 5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6h12v12"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.6 14A9 9 0 0 1 10 3a9 9 0 1 0 10.6 11"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2v20"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path d="M9 22v-3.6c0-.9.1-1.4.6-1.9-3.7-.5-7.2-1.6-7.2-7A5.5 5.5 0 0 1 4 5.6 5.2 5.2 0 0 1 4.1 2S5.6 1.6 8 3.4a14 14 0 0 1 8 0C18.4 1.6 19.9 2 19.9 2a5.2 5.2 0 0 1 .1 3.6 5.5 5.5 0 0 1 1.6 3.9c0 5.4-3.5 6.5-7.2 7 .5.5.6 1.1.6 2V22M9 19.5c-4.8 1.7-4.6-2.7-7-2.7"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol><symbol id="i-zoom" viewBox="0 0 24 24"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16l5 5M7 10.5h7M10.5 7v7"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-all" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol></svg>
 <header><div class="wrap top">
 <a class="brand" href="./"><svg aria-hidden="true" viewBox="0 0 40 44" stroke-width="2.2"><rect x="8" y="6" width="28" height="35" rx="4" fill="#fff"/><rect x="5" y="3" width="28" height="34" rx="4" fill="#85d4fa"/><path d="M3 10h6m-6 7h6m-6 7h6m-6 7h6M14 12h12M14 17h8"/><path d="M20 26h8v14l-4-3-4 3z" fill="#ffe34d"/></svg>NotebookLM Library</a>
-<nav class="nav" aria-label="Site">
-<a href="https://btaira.github.io/ai-github-pages/" aria-label="All sites"><svg aria-hidden="true"><use href="#i-tiles"/></svg>All sites</a>
-<a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports" aria-label="GitHub repository"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-<label class="control" title="Color theme"><svg aria-hidden="true"><use href="#i-sun"/></svg><select id="theme" aria-label="Color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="auto">Auto</option></select><svg aria-hidden="true"><use href="#i-down"/></svg></label>
-</nav></div></header>
+<div class="site-nav" role="group" aria-label="Site">
+  <a href="https://btaira.github.io/ai-github-pages/" title="All sites" aria-label="All sites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>All sites</span></a>
+  <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports" title="GitHub repository" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3.6c0-.9.1-1.4.6-1.9-3.7-.5-7.2-1.6-7.2-7A5.5 5.5 0 0 1 4 5.6 5.2 5.2 0 0 1 4.1 2S5.6 1.6 8 3.4a14 14 0 0 1 8 0C18.4 1.6 19.9 2 19.9 2a5.2 5.2 0 0 1 .1 3.6 5.5 5.5 0 0 1 1.6 3.9c0 5.4-3.5 6.5-7.2 7 .5.5.6 1.1.6 2V22M9 19.5c-4.8 1.7-4.6-2.7-7-2.7"/></svg><span>GitHub</span></a>
+  <label class="site-theme" title="Color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="theme-icon" d=""/></svg><select id="theme" aria-label="Color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="auto" selected>Auto</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
+</div></div></header>
 <main class="wrap">
+<div class="verbar" id="verbar" role="group" aria-label="Version and data dates"><span class="vb-ver">v1.0</span><span class="vb-date">Library updated December 26, 2026</span><span class="vb-fresh">Next refresh: no fixed date</span></div>
 <div class="hero">
 <div><h1>Infographics,<br>Slides &amp; <mark>Reports</mark></h1>
 <p>Explore AI, hardware, and electrical safety through illustrated guides, slide decks, and the research behind them.</p></div>
@@ -598,7 +630,7 @@ section:target{scroll-margin-top:24px}
 </div></section>
 </div>
 <div id="empty" hidden><h2>No matching files</h2><button>Clear search and filters</button></div>
-<footer class="foot"><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports">View repository ↗</a><span>29 infographics · 11 PDFs · 5 media files · 14 notes and project files</span><a href="#top">Back to top ↑</a></footer>
+<footer class="foot"><a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports">View repository ↗</a><span><span id="ver">v1.0</span> · <a href="https://github.com/btaira/notebookLM_Infographics-Slides-Reports/commits/main/" target="_blank" rel="noopener">Version history</a></span><span>29 infographics · 11 PDFs · 5 media files · 14 notes and project files</span><a href="#top">Back to top ↑</a></footer>
 </main>
 <img id="peek" alt="" hidden>
 <dialog aria-label="Poster viewer">
@@ -613,19 +645,6 @@ section:target{scroll-margin-top:24px}
 <script>
 const $ = s => document.querySelector(s)
 const all = s => [...document.querySelectorAll(s)]
-const theme = $('#theme'), root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)')
-theme.value = root.dataset.theme || 'light'
-function paint() {
-  root.dataset.theme = theme.value === 'auto' ? (dark.matches ? 'dark' : 'light') : theme.value
-  $('.nav .control use').setAttribute('href','#i-'+theme.value)
-}
-theme.onchange = () => {
-  paint()
-  try { localStorage.setItem('nb-theme',theme.value) } catch {}
-}
-dark.onchange = paint
-paint()
-
 if (typeof IntersectionObserver !== 'undefined') {
 const videoCovers = new IntersectionObserver(entries => {
   for (const {target, isIntersecting} of entries) if (isIntersecting) {
@@ -741,6 +760,31 @@ document.addEventListener('keydown',e => {
   if (e.key === 'ArrowLeft') show(-1)
   if (e.key === 'ArrowRight') show(1)
 })
+</script>
+<script>
+{
+/* Theme chooser */
+const ICON = {
+  light: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4',
+  dark: 'M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z',
+  auto: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2v20'
+};
+const root = document.documentElement, pick = document.getElementById('theme');
+let theme = 'auto';
+try { theme = localStorage.getItem('bt-theme') || 'auto'; } catch {}
+if (!ICON[theme]) theme = 'auto';
+const show = () => { pick.value = theme; document.getElementById('theme-icon').setAttribute('d', ICON[theme]); };
+const pin = () => { if (theme !== 'auto' && root.dataset.theme !== theme) root.dataset.theme = theme; };
+pick.addEventListener('change', () => {
+  theme = pick.value;
+  if (theme === 'auto') delete root.dataset.theme;
+  pin(); show();
+  try { localStorage.setItem('bt-theme', theme); } catch {}
+});
+/* Claude's artifact viewer also sets data-theme; a pinned choice wins over it. */
+new MutationObserver(pin).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+pin(); show();
+}
 </script>
 </body>
 </html>
