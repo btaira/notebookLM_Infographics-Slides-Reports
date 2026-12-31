@@ -6,7 +6,7 @@ The collection covers AI, optical networks, electrical safety, corrosion testing
 
 Hover, focus, or long-press a poster for a full preview. Select the poster to zoom, browse with the arrow keys, or download the original. Press Escape to close the viewer.
 
-The index covers 59 existing files across nine topic folders and the repository root. The header illustration in `assets/` is site artwork and is excluded from the catalog.
+The index covers 58 existing files across nine topic folders and the repository root. The header illustration in `assets/` is site artwork and is excluded from the catalog.
 
 ## Versions
 
